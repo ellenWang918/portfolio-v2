@@ -115,7 +115,7 @@
       },
       {
         "header": "My contribution",
-        "content": "During interviews, I noticed participants using spreadsheet columns as an informal Kanban board when presenting and tracking action items. This suggested that status based columns were already part of their mental model.\n\nBefore proposing a new product pattern, I checked feasibility with engineering leads. They confirmed that a Kanban style MVP would not add substantial effort if drag and drop interaction was deferred.\n\nI used this evidence to propose a board organised by action status and due date. The design made ownership and progress visible while keeping the first release technically achievable. When I presented the design to stakeholders, they responded positively and understood the potential additional development effort. In later usability testing, users completed tasks involving the new action board without difficulty."
+        "content": "During interviews, I noticed participants using spreadsheet columns as an informal Kanban board. I proposed organising actions by status in Solver so teams could see who owned each action and when it was due. Before presenting the idea, I checked with the engineering leads. They confirmed the board was feasible for the first release if we deferred drag and drop.\n\nWhen I presented the design to stakeholders, they responded positively and understood the potential additional development effort. In later usability testing, users completed tasks involving the new action board without difficulty."
       },
       {
         "header": "Result",
@@ -123,7 +123,7 @@
       },
       {
         "header": "What I learned",
-        "content": "This project reinforced the value of empathy and observation as a product designer. Listening to users revealed their challenges, while observing their spreadsheet workflows helped me recognise a familiar pattern we could bring into Solver.\n\nIt also taught me to examine my own assumptions. My experience with Notion influenced my preference for offering both table and board views. Discussing the trade-off with the senior designer and technical lead helped me prioritise user value alongside delivery effort and become more comfortable adapting an idea I had invested in."
+        "content": "I use both table and board views in Notion, so I initially wanted to offer both in Solver. Talking it through with the senior designer and technical lead helped me see that the board already supported the way participants tracked actions by status. We kept the board in the first release and deferred the extra table view."
       }
     ],
     "confidential": true
@@ -132,6 +132,7 @@
     "id": "rapid-discovery-ism",
     "title": "Heritage Schedule",
     "folderTitle": "Heritage Schedule",
+    "caseIntro": "I prototyped how heritage planners could schedule surveys and meetings with Traditional Owners, track progress and adjust plans when priorities changed.",
     "folderArtwork": {
       "src": "/assets/rapid-discovery-drawing.svg",
       "alt": "Heritage Schedule drawing"
@@ -220,7 +221,7 @@
       },
       {
         "header": "Next steps",
-        "content": "There are still many details to resolve, and the scope of this phase-one feasibility study meant we could not explore every scenario.\n\nWe wrapped up by documenting the full research process and recommended next steps in Confluence, and preparing a detailed development handover in Figma. These materials gave the team a shared record of our findings and designs to build on in the next phase."
+        "content": "Testing showed two places where the prototype needed to give planners clearer feedback. One participant needed help understanding which plans would inherit a configuration change, and two wanted clearer confirmation that a schedule change had saved.\n\nThe first phase was a feasibility study, so some scenarios still needed exploration. We documented the research and recommended next steps in Confluence and prepared the development handover in Figma."
       },
       {
         "header": "Reflection",

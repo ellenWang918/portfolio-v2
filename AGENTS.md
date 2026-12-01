@@ -16,9 +16,11 @@ In Paperless Maintainer, use the section order Overview, Background, Challenge, 
 
 Use Heritage Schedule as the title of the former Rapid Discovery & Prototyping case study, including the page heading, homepage Work card, carousel caption, desktop and compact case-study navigation, and browser title. Keep the existing rapid-discovery-ism route.
 
+Use “I prototyped how heritage planners could schedule surveys and meetings with Traditional Owners, track progress and adjust plans when priorities changed.” directly beneath the Heritage Schedule case-study heading.
+
 Use Workflow clarity, Rapid prototyping and Usability testing as the Rapid Discovery & Prototyping case-study tags, in that order.
 
-Use Next steps in place of Outcome in Rapid Discovery & Prototyping. Explain the phase-one feasibility study's limited scope and remaining details, followed by documenting the full research process and recommended next steps in Confluence and preparing a detailed development handover in Figma.
+Use Next steps in place of Outcome in Rapid Discovery & Prototyping. Open with the approved testing takeaway about which plans inherit configuration changes and clearer confirmation that a schedule change has saved. Then explain the first phase's limited feasibility scope, the research and recommended next steps documented in Confluence, and the development handover prepared in Figma.
 
 Place Testing immediately after Design in Rapid Discovery & Prototyping, with the supplied four-row table headed Testing goal, Task, Evaluate and Result. Introduce it with a paragraph about creating the high-fidelity Figma prototype used in three usability sessions with four users, focused on whether the workflow matched users’ mental models and whether they could find what they needed and complete key tasks without guidance. Omit the former mock-results note. Preserve the supplied table wording and bold emphasis, and support keyboard-accessible horizontal scrolling on narrow screens with theme-aware table styling.
 
@@ -233,13 +235,13 @@ Use My contribution as the heading of section 5 in Feature Improvement. Show pub
 
 Omit the Secondary initiative - Print and export section from Feature Improvement, including its mention in Executive summary.
 
-Start Feature Improvement’s My contribution text with “During interviews, I noticed participants using spreadsheet columns as an informal Kanban board”; omit the preceding interview preparation sentence.
+Start Feature Improvement’s My contribution text with the approved spreadsheet observation, followed by the proposed board organised by action status and the engineering feasibility check that deferred drag and drop for the first release.
 
 Include the positive stakeholder response, their understanding of potential additional development effort, and users completing new action board tasks without difficulty in Feature Improvement’s My contribution narrative.
 
 Place Result immediately after My contribution in Feature Improvement, using the supplied two paragraphs covering four usability sessions and the senior designer’s report of a successful launch, while retaining the limitation on assessing post-launch impact directly. Omit The conflict section and its Making the case for a smaller scope narrative.
 
-Place What I learned after Result in Feature Improvement, using the supplied reflection on empathy, observation, examining assumptions from Notion, and balancing user value with delivery effort.
+Place What I learned after Result in Feature Improvement, using the approved reflection on how Notion influenced the initial preference for two views and how discussion with the senior designer and technical lead led to keeping the board and deferring the extra table view.
 
 Use “Designing and validating a Kanban workflow for Rio Tinto’s continuous improvement platform.” as the Feature Improvement project description.
 
