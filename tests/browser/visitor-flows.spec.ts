@@ -48,22 +48,19 @@ test('Home headline rotates and respects reduced motion', async ({ page }) => {
   await page.goto('./');
 
   const heading = page.getByRole('heading', { level: 1, name: /I design products that/ });
-  const firstPhrase = heading.getByText('untangle chaos', { exact: true });
-  const secondPhrase = heading.getByText('feel natural', { exact: true });
-  const thirdPhrase = heading.getByText('ship fast', { exact: true });
-  const fourthPhrase = heading.getByText('put people first', { exact: true });
+  const currentPhrase = heading.locator('.hero-roles > .is-current');
+  const fourthPhrase = heading.locator('.hero-roles > span').filter({ hasText: 'put people first' });
   await expect(page.locator('#home').getByRole('button', { name: /pause/i })).toHaveCount(0);
-  await expect(firstPhrase).toBeVisible();
-  await page.clock.runFor(3200);
-  await expect(secondPhrase).toBeVisible();
-  await page.clock.runFor(3200);
-  await expect(thirdPhrase).toBeVisible();
-  await page.clock.runFor(3200);
-  await expect(fourthPhrase).toBeVisible();
+  for (const [index, phrase] of ['🧩untangle chaos', '🌿feel natural', '🚀ship fast', '🤝put people first'].entries()) {
+    if (index > 0) await page.clock.runFor(3200);
+    await expect(currentPhrase).toHaveText(phrase);
+    await expect(currentPhrase).toBeVisible();
+  }
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.clock.runFor(3200);
-  await expect(firstPhrase).toBeVisible();
+  await expect(currentPhrase).toHaveText('🧩untangle chaos');
+  await expect(currentPhrase).toBeVisible();
   await expect(fourthPhrase).toBeHidden();
 });
 
@@ -122,7 +119,7 @@ test('About keeps the navigation pill at the page end after pointer exit and rel
   if (!isMobile) await page.setViewportSize({ width: 1300, height: 1300 });
   await page.goto('./');
   const navigation = page.getByRole('navigation', { name: 'Main navigation' });
-  await expect(navigation.getByRole('link')).toHaveText(['Home', 'Work', 'About']);
+  await expect(navigation.getByRole('link')).toHaveText(['Home', 'Work', 'How I work', 'About']);
   const about = navigation.getByRole('link', { name: 'About', exact: true });
   await about.click();
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
