@@ -1,5 +1,113 @@
 [
   {
+    "id": "appa",
+    "title": "appa",
+    "folderTitle": "appa",
+    "summary": "A calendar that helps me start again",
+    "openingNote": "I built appa for the days when I know what I want to do and still can’t get started. It drafts a plan I can edit, finds time for the first step and helps me pick up unfinished work when my plans change.",
+    "introNote": "I was the product manager, designer and developer. I used AI to work through the requirements, try out interactions and build the app. I didn’t open Figma once.",
+    "repositoryUrl": "https://github.com/ellenWang918/appa",
+    "hero": {
+      "src": "/assets/appa-case-study-cover.png",
+      "alt": "Appa’s one-eyed cloud mascot floats above a paper desk calendar with one red date marker"
+    },
+    "tags": [
+      "Product management",
+      "Product design",
+      "AI-assisted development"
+    ],
+    "metadata": [
+      {
+        "label": "Project",
+        "value": "Independent project"
+      },
+      {
+        "label": "Year",
+        "value": "Sep 2026 to present"
+      },
+      {
+        "label": "Platform",
+        "value": "Windows desktop preview"
+      }
+    ],
+    "story": [
+      {
+        "header": "The problem",
+        "content": "I had a long list of things I wanted to do. Some days, I’d spend most of the day scrolling through social media and come back to the same list. When I sat down to work, I still had to decide where to begin. Even if I started, my attention could drift.\n\nI found other people describing the same struggle and learned the term task initiation, which means getting started on something you intend to do. Difficulty starting tasks and staying focused can occur with ADHD (attention deficit hyperactivity disorder) and can have other causes. [Australian ADHD clinical guideline](https://adhdguideline.aadpa.com.au/wp-content/uploads/2024/06/Australian-Clinical-Practice-Guideline-For-ADHD-June-2024.pdf#page=18)\n\nBreaking a big task into smaller steps sounded useful. I often got stuck deciding what those steps should be. When I did write them down, I’d leave them on paper and never come back to them. [NHS adult ADHD information pack](https://cheshireandmerseyside.nhs.uk/media/cfsbzbdg/adult-adhd-information-pack-final.pdf#page=8)\n\nI was already using AI for everyday work. Could it help me sketch out the steps and put the first one on my calendar? I started with my own routine and used a structured product interview to work through what the app should do when I missed a task."
+      },
+      {
+        "header": "From requirements to a working calendar",
+        "content": "### Draft a plan from what the user knows\n\n“I want to launch my portfolio” is enough to start an editable plan. If the user shares what they’ve done or how much time they have, appa uses it. A deadline or how often they want to repeat an activity can also shape the plan. Appa asks a follow-up only when the answer would change the first step.\n\n### Give appa a voice\n\nI role-played conversations to find the voice of appa, a curious, patient, one-eyed cloud monster. In one scenario, appa helped a designer who had been putting off a client update by turning rough notes into a message. I wrote that behaviour into the prompt so appa could acknowledge why someone was stuck and help them do a small piece of the work.\n\n### Book time for one step\n\nMy first design scheduled every step before the user knew how the first one would go. I changed it to suggest time for a single action. The user can accept the time, move it or save the goal without booking anything. The other steps stay in the to-do list.\n\n### Keep the plan usable after a missed day\n\nIf an outline slips, the draft and review can move with it so they still happen in order. The recovery summary shows what moved and lets the user undo the change."
+      },
+      {
+        "header": "What I built and what I’d test next",
+        "content": "I took appa from a local prototype to a Windows desktop app. The October prototype covered editable plans, active and Later goals, shared slots and recovery with Undo. I added first-step scheduling in November.\n\nI’d test it with one project and one recurring activity. I want to see where I hesitate between describing a goal and confirming a first task, then see how much of the calendar I still have to fix after a missed day. For that trial, I proposed three minutes as a benchmark for agreeing on a first task. I haven’t measured whether appa reduces procrastination."
+      },
+      {
+        "header": "What I learned",
+        "content": "I can make a useful plan on a busy week without committing time for every step. I also found that a missed workout and a missed outline need different recovery rules. A workout may need one chance to resume. An outline can hold up a draft and review, so I had to decide which tasks should move together and what Undo should restore."
+      }
+    ],
+    "confidential": false
+  },
+  {
+    "id": "modern8-bits",
+    "title": "Modern8-bits",
+    "folderTitle": "Modern8-bits",
+    "summary": "A design system I can read and AI can build with",
+    "openingNote": "I designed and built Modern8-bits so I could give a coding agent a clear design direction when starting a side project. I want junior designers to use it to build a first draft before asking for review.",
+    "links": [
+      {
+        "label": "Explore Storybook",
+        "icon": "storybook",
+        "url": "https://modern8-bits-up.vercel.app/"
+      },
+      {
+        "label": "View on Github",
+        "icon": "github",
+        "url": "https://github.com/ellenWang918/modern8-bits"
+      }
+    ],
+    "hero": {
+      "src": "/assets/modern8-bits-case-study-cover.png",
+      "alt": "Modern8-bits design system component examples",
+      "dimensions": {
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "tags": [
+      "Design system",
+      "React",
+      "AI-assisted development"
+    ],
+    "metadata": [
+      {
+        "label": "My role",
+        "value": "Product design and front-end development"
+      },
+      {
+        "label": "What shipped",
+        "value": "A Figma library, 20 documented React components, a live Storybook, and a downloadable React starter"
+      }
+    ],
+    "story": [
+      {
+        "header": "Why I built it",
+        "content": "When I started vibe coding my ideas, I could get a screen working quickly. If I hadn’t decided how it should look, it often came back with that generic AI look. I wanted to make decisions about type, colour, and spacing once and reuse them on the next project.\n\nThat reminded me of being a junior designer. On projects without a design system I could use day to day, I relied on senior reviews to learn which components and patterns fit. I wanted juniors to have examples they could check as they worked, so they could bring a first draft to review and spend more of that time discussing the design problem.\n"
+      },
+      {
+        "header": "How it works",
+        "content": "- **Try a component before using it.** Storybook explains when to use each component, lets you test it in a Playground, and shows how to use it in code. I also added a rule to the AI guide to keep dividers and helper text where they help someone understand the layout or take action.\n- **Give the agent a starting point.** The React starter comes with a companion prompt that describes who the screen is for, what they need to do, and how to check that it works. The agent uses the implemented React components and checks the flow with a keyboard and at different screen widths.\n- **Review the flow in low fidelity.** The default style uses a monochrome palette with details like a stepped button outline. Low-fidelity simplifies the visuals so I can focus on how the screen works. Both work in light and dark, and switching views keeps the values I’ve entered in the form.\n"
+      },
+      {
+        "header": "What I verified",
+        "content": "The starter installs and builds on its own. In one Storybook test run, 32 Chromium checks passed across eight files, including keyboard and form interactions across all four combinations of presentation and appearance.\n\nOn my next side project, I’ll use the starter for a full flow and see which design decisions I still need to explain to the agent."
+      }
+    ],
+    "confidential": false
+  },
+  {
     "id": "design-system-palms",
     "title": "PALMS Design System",
     "folderTitle": "Design System",
@@ -34,7 +142,7 @@
     "story": [
       {
         "header": "Executive Summary",
-        "content": "PALMS is an enterprise travel platform where inconsistent interfaces and gaps between design and implementation were affecting delivery.\n\nMy initial brief was to build a design system. Through research, I identified a broader need for design governance. I introduced shared component standards, documentation and a page library, and worked with the scrum master to make design reviews part of the delivery process.\n\nAll designers adopted the updated library. No further misalignments between design and implementation were reported during the observed delivery period."
+        "content": "PALMS is an enterprise travel platform. When I joined, three designers were contributing to a product where two versions of the interface were still live.\n\nI audited more than 50 Figma files and reduced the active set to 25. I consolidated four button components into one and worked with the scrum master to require designer approval before a story that affected the interface could be closed.\n\nThe design team adopted the updated library. During the delivery period we observed, the team reported no further discrepancies between Figma and the live product."
       },
       {
         "header": "Background",
@@ -46,11 +154,11 @@
       },
       {
         "header": "Outcome",
-        "content": "The updated component library achieved 100% adoption across the design team, while formal reviews resulted in zero reported design to build misalignments during the observed delivery period. The shared system gave designers, analysts, engineers, and testers faster access to current guidance and reusable properties improved design efficiency."
+        "content": "All designers adopted the updated library. During the delivery period we observed, the team reported no further discrepancies between Figma and the live product. Designers, analysts, engineers and testers had a shared place to find current guidance, and designers could use component properties to configure variants."
       },
       {
         "header": "What I learned",
-        "content": "**Don’t panic when the iceberg is bigger than expected**\n\nAt first, the task seemed straightforward: use an existing design system as a reference and build one for our product. But research revealed that several pain points were connected, and the real problem extended beyond the design system itself. The solution needed to address the wider issues behind it. As the scope grew, I shared the findings and proposed actions with stakeholders. They understood the broader challenge and supported the plan. The work ultimately required 40% more effort than expected, but it led to a more complete and effective outcome.\n\n**Do what you believe is right, and trust your team**\n\nThe gap between design and the live product wasn’t unique to our product at Rio Tinto, but we were the first team to address it by embedding design reviews into the development process. Turning that idea into practice took sustained effort from our Scrum Master and Business Analyst, along with the understanding and commitment of stakeholders and the wider team."
+        "content": "**Getting agreement on a wider scope**\n\nThe original brief was to build a design system. After speaking with stakeholders and the team, I brought the findings back to stakeholders and showed where we also needed to change how designers shared files and reviewed work. They approved the wider scope.\n\n**Making design review part of delivery**\n\nOur team was the first at Rio Tinto to address this gap by making design reviews part of development. The Scrum Master and Business Analyst helped put the review into practice, with support from stakeholders and the delivery team."
       }
     ],
     "confidential": true,
@@ -99,7 +207,7 @@
     "story": [
       {
         "header": "Executive summary",
-        "content": "Rio Tinto’s Kaizen improvement process relied on scattered spreadsheets, presentations, and emails, making it difficult for teams to retrieve past learnings and track actions through to completion. I collaborated with a senior designer to bring Kaizen into Solver through a connected workflow for preparation, event delivery, and follow up.\n\nMy key contribution was recognising that users already organised spreadsheet tasks like a Kanban board. I translated this behaviour into a proposed action board that made status, ownership, and deadlines visible. Working with design and engineering, I helped prioritise a feasible MVP, deferring drag and drop and an additional table view.\n\nAcross four usability sessions, users completed action-board tasks without observed hesitation or errors. The senior designer later confirmed a successful launch after I moved to another project. Although I could not assess post-launch impact directly, testing provided encouraging evidence that the design was easy to understand."
+        "content": "During interviews, I noticed that people running Kaizen improvement events already grouped actions by status in spreadsheets. I proposed a Kanban board in Solver so teams could see who owned each action and when it was due.\n\nI worked with a senior designer to bring event preparation, delivery and follow up into Solver. Engineering confirmed the board was feasible for the first release if we deferred drag and drop. We also deferred a second table view.\n\nAcross four usability sessions, users completed the board tasks without observed hesitation or errors."
       },
       {
         "header": "Background",
@@ -107,7 +215,7 @@
       },
       {
         "header": "Approach",
-        "content": "The design process began with stakeholder and user interviews to understand how Kaizen events were prepared, delivered, and followed up. The research revealed a fragmented process spread across spreadsheets, presentations, and emails. Past learnings were difficult to retrieve, action ownership was hard to track, and inconsistent documentation and approvals made it difficult to bring Kaizens to completion.\n\nA discovery workshop brought together the product team, business stakeholders, and process experts to prioritise these findings. We aligned on the need for clearer accountability and knowledge sharing, while keeping the process flexible and avoiding additional administrative work.\n\nWe mapped the journey across preparation, event, and follow up, clarifying the responsibilities of sponsors, facilitators, leads, and action owners. This informed an MVP centred on a digital charter, supporting files, and action management, with lightweight approval points for the charter and final closure.\n\nThe interface concepts explored how teams could capture actions during an event and monitor progress afterwards. To evaluate these workflows, we prepared task based testing scenarios covering action creation, status changes, follow up reviews, and access to assigned work. The planned sessions would help identify friction and guide decisions about which interactions and features to prioritise.\n\n**Research and Discovery:**\nExplored the existing Kaizen process with stakeholders and users to understand documentation gaps, governance needs, and action tracking challenges.\n\n**Journey Mapping:**\nMapped preparation, event, and follow up activities to clarify responsibilities, approval points, and handovers across different roles.\n\n**MVP Definition:**\nPrioritised the digital charter, supporting documentation, and action management to address core needs without adding unnecessary administration.\n\n**Interface Design:**\nDeveloped workflows and screens using familiar interactions, lightweight approvals, and clear action ownership to support teams throughout the Kaizen process.\n\n**Usability Testing Plan:**\nPrepared task based scenarios to evaluate action creation, progress tracking, and access to assigned work, with feedback intended to guide further refinement."
+        "content": "We interviewed users and stakeholders about how they prepared for Kaizen events and followed up afterwards. Inconsistent documentation and approvals made it hard to close out events. In a discovery workshop, the product team, business stakeholders and process experts agreed to clarify who owned the work and make past findings easier to share while keeping the process flexible and avoiding extra administration.\n\nWe mapped what sponsors, facilitators, leads and action owners did before, during and after an event. For the first release, we prioritised a digital charter, supporting files and an action board, with approvals for the charter and final closure.\n\nWe built usability tasks around creating actions, changing their status, reviewing progress after the event and finding assigned work."
       },
       {
         "header": "Solution",
@@ -115,11 +223,11 @@
       },
       {
         "header": "My contribution",
-        "content": "During interviews, I noticed participants using spreadsheet columns as an informal Kanban board. I proposed organising actions by status in Solver so teams could see who owned each action and when it was due. Before presenting the idea, I checked with the engineering leads. They confirmed the board was feasible for the first release if we deferred drag and drop.\n\nWhen I presented the design to stakeholders, they responded positively and understood the potential additional development effort. In later usability testing, users completed tasks involving the new action board without difficulty."
+        "content": "During interviews, I noticed participants using spreadsheet columns as an informal Kanban board. I proposed organising actions by status in Solver so teams could see who owned each action and when it was due.\n\nI checked feasibility with the engineering leads before taking the proposal to stakeholders. They supported the design and understood that the board could take additional development effort."
       },
       {
         "header": "Result",
-        "content": "Usability testing provided an encouraging early indication that the design was easy to understand. Across four sessions, users completed the Kanban action-board tasks without observed hesitation or errors, supporting our decision to build on a familiar way of organising work.\n\nI moved to another project before launch, but the senior designer later shared that the Kaizen implementation had launched successfully. While I could not assess its post-launch impact directly, the testing provided positive evidence for the board’s usability."
+        "content": "Across four usability sessions, users completed the board tasks without observed hesitation or errors.\n\nThe senior designer told me the Kaizen workflow launched after I moved to another project. My evaluation covered the usability sessions before launch."
       },
       {
         "header": "What I learned",
@@ -137,10 +245,10 @@
       "src": "/assets/rapid-discovery-drawing.svg",
       "alt": "Heritage Schedule drawing"
     },
-    "summary": "A rapid discovery engagement focused on a complex operational scheduling experience.",
+    "summary": "I prototyped how heritage planners could schedule surveys and meetings with Traditional Owners, then adjust plans when priorities changed.",
     "hero": {
-      "src": "/assets/heritage-schedule-cover-v1.png",
-      "alt": "Heritage Schedule, with a softly faded dotted double diamond on a pale warm-grey background"
+      "src": "/assets/heritage-schedule-blue-cover.png",
+      "alt": "Heritage Schedule cover showing an illustrative dark blue planning workspace with a table of schedule scenarios"
     },
     "tags": [
       "Workflow clarity",
@@ -164,7 +272,7 @@
     "story": [
       {
         "header": "Executive summary",
-        "content": "Heritage planners managed surveys and meetings with Traditional Owners across spreadsheets and separate tools, making schedule changes difficult to coordinate. This phase-one feasibility study explored a more connected workflow for creating schedules, tracking progress and managing changes.\n\nWorking with a senior designer over approximately ten weeks, I translated research findings into a Heritage Planner persona, built a small component library based on the existing interface and created a connected, high-fidelity Figma prototype covering twelve user stories.\n\nWe used the prototype in three usability sessions with four users to assess whether the workflow matched their mental models and whether they could find what they needed without guidance. We documented the research and recommended next steps in Confluence and prepared a detailed development handover in Figma, with further details left for the next phase."
+        "content": "Heritage planners managed surveys and meetings with Traditional Owners across spreadsheets and separate tools, making schedule changes difficult to coordinate. The first phase explored whether these teams could create schedules, track progress and manage changes in one workflow.\n\nOver about ten weeks, I worked with a senior designer and led the design of the short term planning workflow. I created a Heritage Planner persona, built a small component library from the existing interface and made an interactive Figma prototype covering twelve user stories.\n\nWe tested the prototype in three usability sessions with four users. All four found the entry point and completed plan setup independently. We documented the research and recommendations in Confluence and prepared the development handover in Figma."
       },
       {
         "header": "Background",
@@ -176,7 +284,7 @@
       },
       {
         "header": "Research",
-        "content": "The kickoff established the scope and key objectives. To understand how the work happened in practice, we interviewed stakeholders and users across the long-term and short-term planning teams.\n\nWe captured what we learned in a shared alignment canvas, where everyone could review, comment and clarify assumptions. This helped us build a common understanding and keep a record of decisions. We then mapped separate workflows for each planning team and ran a few user sessions to validate them, helping us check our understanding early.\n\nAcross both teams, recurring pain points centred on complex scheduling tools, limited visibility of progress and time-consuming manual coordination. We grouped these findings into themes and used them to frame our design question:\n\n**How might we help heritage planners and schedulers create reliable schedules, track work progress and coordinate changes across teams with less manual effort?**"
+        "content": "We interviewed stakeholders and users across the long term and short term planning teams to see how they built schedules and coordinated changes.\n\nWe captured what we learned in a shared alignment canvas, where everyone could review, comment and clarify assumptions. This helped us build a common understanding and keep a record of decisions. We then mapped separate workflows for each planning team and ran a few user sessions to validate them, helping us check our understanding early.\n\nAcross both teams, recurring pain points centred on complex scheduling tools, limited visibility of progress and time-consuming manual coordination. We grouped these findings into themes and used them to frame our design question:\n\n**How might we help heritage planners and schedulers create reliable schedules, track work progress and coordinate changes across teams with less manual effort?**"
       },
       {
         "header": "Define",
@@ -184,13 +292,18 @@
       },
       {
         "header": "Design",
-        "content": "Design took up most of our time. We needed to introduce the workflow into an existing application, but only had access to a limited set of design files. This meant recreating the relevant UI and user flows to keep the new experience consistent with the existing product.\n\nOnce we had defined the user journey, the senior designer and I divided the work around our strengths. The senior designer focused on detailing the user stories, while I built a small component library based on the existing interface. I then used these components to turn the stories into a connected, high-fidelity interactive prototype."
+        "content": "We were adding the workflow to an existing application with limited design files, so we recreated the screens and flows the new work would build on.\n\nThe senior designer detailed the user stories. I built a small component library from the existing interface and used it to turn the stories into an interactive Figma prototype."
       },
       {
         "header": "Testing",
         "content": "I created a high-fidelity prototype in Figma, which we used in three usability sessions with four users. The main goal was to understand whether the workflow matched users’ mental models and whether they could find what they needed and complete key tasks without guidance. The sessions covered the following testing goals.",
         "table": {
-          "headers": ["Testing goal", "Task", "Evaluate", "Result"],
+          "headers": [
+            "Testing goal",
+            "Task",
+            "Evaluate",
+            "Result"
+          ],
           "rows": [
             [
               "**Find and start the planning workflow**",
@@ -225,7 +338,7 @@
       },
       {
         "header": "Reflection",
-        "content": "Working with a senior designer did not mean duplicating the same responsibilities. My contribution was strongest where rapid structuring and execution were needed: proposing the alignment method, owning the short-term experience and turning a draft flow into a coherent prototype that could be tested and handed over."
+        "content": "I proposed using a shared alignment canvas so the team could review findings and resolve assumptions in one place. I led the short term planning design and took it from an initial flow to a prototype we could test and hand over."
       }
     ],
     "confidential": true
@@ -272,12 +385,27 @@
         "header": "Problem framing",
         "content": "Maintainers and operators used checklists to inspect equipment and record issues. Supervisors needed those findings to understand what had been checked and arrange follow-up work. Existing processes relied on a mix of paper and digital documents, and recorded information was often difficult to retrieve or reuse.\n\nThe team also needed to understand how checklist creation and updates worked across different business groups. A change could involve several people and systems before reaching the person performing the inspection.\n\nOur synthesis grouped 50 coded findings into four problem areas:",
         "table": {
-          "headers": ["Problem area", "Counts"],
+          "headers": [
+            "Problem area",
+            "Counts"
+          ],
           "rows": [
-            ["Checklist modification", "22"],
-            ["Reporting and access to data", "19"],
-            ["Interface usability", "6"],
-            ["Training and work instructions", "3"]
+            [
+              "Checklist modification",
+              "22"
+            ],
+            [
+              "Reporting and access to data",
+              "19"
+            ],
+            [
+              "Interface usability",
+              "6"
+            ],
+            [
+              "Training and work instructions",
+              "3"
+            ]
           ]
         },
         "afterTable": "Checklist modification and reporting accounted for 41 of the 50 findings. This gave us a reason to examine the authoring process and the use of inspection data alongside the experience of completing a checklist."

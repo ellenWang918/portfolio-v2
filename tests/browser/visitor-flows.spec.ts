@@ -28,7 +28,8 @@ test('every published case study supports fresh visits and reloads', async ({ pa
 
 test('Work, next project, Home and browser history remain connected', async ({ page }) => {
   await page.goto('./');
-  await expect(page.locator('.work-grid .project-card')).toHaveCount(4);
+  await expect(page.locator('.work-grid .project-card')).toHaveCount(projects.length);
+  await expect(page.locator('.work-grid .project-card').first().getByRole('heading')).toHaveText('appa');
   await expect(page.locator('a[href*="customer-data-analysis-commercial"]')).toHaveCount(0);
   await page.getByRole('link', { name: `Read ${projects[0].title}`, exact: true }).click();
   await expect(page.getByRole('heading', { level: 1, name: projects[0].title, exact: true })).toBeVisible();
@@ -64,79 +65,74 @@ test('Home headline rotates and respects reduced motion', async ({ page }) => {
   await expect(fourthPhrase).toBeHidden();
 });
 
-test('About tabs support keyboard selection', async ({ page }) => {
-  await page.goto('./#about');
-  const professional = page.getByRole('tab', { name: 'Professional', exact: true });
-  const leisure = page.getByRole('tab', { name: 'Leisure', exact: true });
-  await expect(page.getByRole('tab')).toHaveCount(2);
-  await expect(professional).toHaveAttribute('aria-selected', 'true');
-  await professional.focus();
-  await professional.press('ArrowRight');
-  await expect(leisure).toBeFocused();
-  await expect(leisure).toHaveAttribute('aria-selected', 'true');
-  await expect(professional).toHaveAttribute('aria-selected', 'false');
-  await expect(page.getByRole('tabpanel')).toContainText('Love nature.');
-  await leisure.press('ArrowRight');
-  await expect(professional).toBeFocused();
-  await expect(professional).toHaveAttribute('aria-selected', 'true');
-  await professional.press('End');
-  await expect(leisure).toBeFocused();
-  await expect(leisure).toHaveAttribute('aria-selected', 'true');
-  await leisure.press('Home');
-  await expect(professional).toBeFocused();
-  await expect(professional).toHaveAttribute('aria-selected', 'true');
-  await expect(page.getByRole('tabpanel')).toContainText('Curious by nature.');
+test('About shows both sections and keeps the photo viewer keyboard accessible', async ({ page }) => {
+  await page.goto('./about/');
+  await expect(page.getByText(/product designer who still thinks like an engineer/)).toBeVisible();
+  await expect(page.getByRole('main', { name: 'About Ellen' })).toBeVisible();
+  await expect(page.getByText(/I love travelling and taking photos/)).toBeVisible();
+  await expect(page.getByRole('tab')).toHaveCount(0);
+  const gallery = page.getByRole('group', { name: /hanging photos/i });
+  await expect(gallery.getByRole('button')).toHaveCount(7);
+  const firstPhoto = gallery.getByRole('button').first();
+  await firstPhoto.press('Enter');
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(firstPhoto).toBeFocused();
 });
 
 test('PALMS cards and matching results share the frame and support keyboard navigation', async ({ page }) => {
   await page.goto('./work/design-system-palms');
+  const approachResults = projects.find(project => project.id === 'design-system-palms')!.approachResults!;
   const cards = page.locator('.result-card');
   const result = page.locator('.approach-coverflow > .approach-coverflow-body > .approach-result p');
   await expect(cards).toHaveCount(7);
   for (let i = 0; i < 7; i++) {
     const card = cards.nth(i);
     const approach = await card.locator('.result-card-front > span[id]').innerText();
-    await expect(result).toHaveText(projects[0].approachResults![i]);
-    await expect(card).toHaveAccessibleDescription(`${approach} ${projects[0].approachResults![i]}`);
+    await expect(result).toHaveText(approachResults[i]);
+    await expect(card).toHaveAccessibleDescription(`${approach} ${approachResults[i]}`);
     await card.focus();
     await card.press('ArrowRight');
     await expect(cards.nth((i + 1) % 7)).toBeFocused();
   }
   await page.getByRole('button', { name: 'Previous approach step', exact: true }).click();
-  await expect(result).toHaveText(projects[0].approachResults![6]);
+  await expect(result).toHaveText(approachResults[6]);
   await page.getByRole('button', { name: 'Next approach step', exact: true }).click();
-  await expect(result).toHaveText(projects[0].approachResults![0]);
+  await expect(result).toHaveText(approachResults[0]);
 });
 
-test('the contact anchor leads to the email link beside GitHub in About', async ({ page }) => {
+test('the legacy contact URL opens the About footer', async ({ page }) => {
   await page.goto('./#contact');
-  const links = page.getByRole('tabpanel').locator('#contact');
-  await expect(links.getByRole('link')).toHaveText(['LinkedIn', 'GitHub', 'Email']);
-  await expect(links.getByRole('link', { name: 'Email', exact: true })).toHaveAttribute('href', 'mailto:ellenwang918@gmail.com');
+  await expect(page).toHaveURL(/\/about\/#contact$/);
+  const contact = page.getByRole('navigation', { name: 'Social and contact links' });
+  await expect(contact.getByRole('link')).toHaveText(['LinkedIn', 'GitHub', 'Email']);
 });
 
-test('About keeps the navigation pill at the page end after pointer exit and reload', async ({ page, isMobile }) => {
+test('About opens its own page and stays selected after reload', async ({ page, isMobile }) => {
   if (!isMobile) await page.setViewportSize({ width: 1300, height: 1300 });
   await page.goto('./');
   const navigation = page.getByRole('navigation', { name: 'Main navigation' });
   await expect(navigation.getByRole('link')).toHaveText(['Home', 'Work', 'How I work', 'About']);
   const about = navigation.getByRole('link', { name: 'About', exact: true });
+  await expect(page.getByText(/product designer who still thinks like an engineer/)).toHaveCount(0);
   await about.click();
+  await expect(page).toHaveURL(/\/about\/?$/);
+  await expect(page.getByRole('main', { name: 'About Ellen' })).toBeVisible();
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
   await page.mouse.move(0, 0);
-  await expect(about).toHaveAttribute('aria-current', 'location');
+  await expect(about).toHaveAttribute('aria-current', 'page');
   await expect.poll(() => navigation.evaluate(nav => {
     const pill = nav.querySelector('.nav-pill')!.getBoundingClientRect();
-    const item = nav.querySelector('a[href="#about"]')!.getBoundingClientRect();
+    const item = nav.querySelector('a[aria-current="page"]')!.getBoundingClientRect();
     return Math.abs((pill.left + pill.width / 2) - (item.left + item.width / 2));
   })).toBeLessThan(2);
   await page.reload();
-  await expect(about).toHaveAttribute('aria-current', 'location');
+  await expect(about).toHaveAttribute('aria-current', 'page');
   const work = navigation.getByRole('link', { name: 'Work', exact: true });
   await work.click();
   await page.mouse.move(0, 0);
   await expect(work).toHaveAttribute('aria-current', 'location');
   await about.click();
   await page.mouse.move(0, 0);
-  await expect(about).toHaveAttribute('aria-current', 'location');
+  await expect(about).toHaveAttribute('aria-current', 'page');
 });

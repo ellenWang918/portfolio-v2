@@ -1,14 +1,12 @@
 import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-import type { Icon as PhosphorIcon } from '@phosphor-icons/react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
-import { Eye, Heart, Paperclip, X, MapPin, Sun, Moon, EnvelopeSimple, LinkedinLogo, GithubLogo, CaretLeft, CaretRight, CaretUp, ArrowRight, ArrowLeft, Pause, Play, ArrowCounterClockwise } from '@phosphor-icons/react';
+import { Paperclip, X, Sun, Moon, EnvelopeSimple, LinkedinLogo, GithubLogo, CaretLeft, CaretRight, CaretUp, ArrowRight, ArrowLeft, Pause, Play, ArrowCounterClockwise } from '@phosphor-icons/react';
 import projects from './data/projects.json';
 import { ProjectKeywords } from './ProjectKeywords';
 import { SiteNav } from './SiteNav';
 import { HeroCollaborators } from './HeroCollaborators';
-import { ExpertiseTabs } from './ExpertiseTabs';
 import { ReadingProgress } from './ReadingProgress';
 import { usePersonaColumns } from './usePersonaColumns';
 import { useHangingLine } from './useHangingLine';
@@ -18,9 +16,11 @@ const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^
 type Theme = 'light' | 'dark';
 type ProjectId = (typeof projects)[number]['id'];
 const projectUrl = (id: ProjectId) => `${import.meta.env.BASE_URL}work/${id}`;
-const projectNavTitle = (project: (typeof projects)[number]) => project.id === 'feature-improvement-sps' ? 'Solver' : project.title;
+const projectNavTitle = (project: (typeof projects)[number]) => {
+  if (project.id === 'feature-improvement-sps') return 'Solver';
+  return project.title;
+};
 
-type InlineAccentProps = { tone: 'cyan' | 'lime' | 'yellow'; Icon: PhosphorIcon; className?: string };
 type ProjectCardProps = { index: number };
 type StorySection = { header: string; content: string; table?: { headers: string[]; rows: string[][] }; afterTable?: string };
 
@@ -30,19 +30,17 @@ const socials = [
   { label: 'Email', url: `mailto:${email}`, Icon: EnvelopeSimple },
 ];
 const workPreviews: Partial<Record<ProjectId, { src: string; alt: string }>> = {
-  'rapid-discovery-ism': { src: '/assets/configuration-update-prototype-flow-v5-horizontal.png', alt: 'Heritage Schedule configuration update prototype flow' },
-  'business-process-improvement-plm': { src: '/assets/digital-checklist-original-blueprint-blurred-public.png', alt: 'Paperless Maintainer inspection service blueprint with sensitive details blurred' },
 };
 const coverSize = { width: 1672, height: 941 };
+const projectCoverSize = (project: (typeof projects)[number]) => project.hero.dimensions ?? coverSize;
 const workKeywords: Record<ProjectId, string[]> = {
-  'design-system-palms': ['Design governance', 'Component consolidation', 'Design reviews', 'Design system'],
-  'feature-improvement-sps': ['Kanban workflow', 'MVP trade-offs', 'Usability testing', 'Web'],
-  'rapid-discovery-ism': ['Scheduling prototype', 'Configuration changes', 'Rapid design', 'Web'],
+  'design-system-palms': ['Design governance', 'Component consolidation', 'Design reviews', 'Design system', 'Cross-functional collaboration'],
+  'feature-improvement-sps': ['Kanban workflow', 'MVP trade-offs', 'Usability testing', 'Web', 'Workflow digitisation'],
+  'rapid-discovery-ism': ['Scheduling prototype', 'Configuration changes', 'Rapid design', 'Web', 'Scheduling consolidation'],
   'business-process-improvement-plm': ['Service blueprint', 'Inspection handovers', 'Process mapping'],
+  appa: ['AI Calendar', 'Desktop application', 'AI native product', 'Habit change', 'Brand design'],
+  'modern8-bits': ['Design system', 'AI native thinking', 'Storybook', 'Components', 'AI workflow'],
 };
-function InlineAccent({ tone, Icon, className = '' }: InlineAccentProps) {
-  return <span className={`inline-accent accent-${tone} ${className}`} aria-hidden="true"><Icon weight="bold" /></span>;
-}
 function LeisureCollage() {
   const galleryRef = useHangingLine();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -119,26 +117,33 @@ const heroStudies = [
   { position: 'schedule', src: '/assets/heritage-schedule-cover-v1.png' },
   { position: 'service', src: '/assets/paperless-maintainer-sage-cover.png' },
   { position: 'board', src: '/assets/solver-kanban-cover.png' },
+  { position: 'appa', src: '/assets/appa-case-study-cover.png' },
+  { position: 'modern8', src: '/assets/modern8-bits-case-study-cover.png' },
 ];
 
 function HomeHero() {
   const [phraseTurn, setPhraseTurn] = useState(0);
   const phraseFrame = useRef<HTMLSpanElement>(null);
   const appaVideo = useRef<HTMLVideoElement>(null);
+  const launchVideo = useRef<HTMLVideoElement>(null);
+  const modernLaunchVideo = useRef<HTMLVideoElement>(null);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const phraseIndex = reducedMotion ? 0 : phraseTurn % heroPhrases.length;
   const previousPhraseIndex = reducedMotion || phraseTurn === 0 ? -1 : (phraseTurn - 1) % heroPhrases.length;
 
   useEffect(() => {
-    const video = appaVideo.current;
-    if (!video) return;
-    video.defaultPlaybackRate = 0.2;
-    video.playbackRate = 0.2;
-    if (reducedMotion) {
-      video.pause();
-      video.currentTime = 0;
-    } else {
-      void video.play().catch(() => {});
+    if (appaVideo.current) {
+      appaVideo.current.defaultPlaybackRate = 0.2;
+      appaVideo.current.playbackRate = 0.2;
+    }
+    for (const video of [appaVideo.current, launchVideo.current, modernLaunchVideo.current]) {
+      if (!video) continue;
+      if (reducedMotion) {
+        video.pause();
+        video.currentTime = 0;
+      } else {
+        void video.play().catch(() => {});
+      }
     }
   }, [reducedMotion]);
 
@@ -147,12 +152,16 @@ function HomeHero() {
     const face = frame?.children[phraseIndex];
     if (!frame || !(face instanceof HTMLElement)) return;
 
-    const updateWidth = () => frame.style.setProperty('--phrase-width', `${face.offsetWidth}px`);
+    const updateWidth = () => {
+      const outgoing = frame.querySelector<HTMLElement>('.is-outgoing');
+      frame.toggleAttribute('data-narrowing', Boolean(outgoing && outgoing.offsetWidth > face.offsetWidth));
+      frame.style.setProperty('--phrase-width', `${face.offsetWidth}px`);
+    };
     updateWidth();
     const observer = new ResizeObserver(updateWidth);
     observer.observe(face);
     return () => observer.disconnect();
-  }, [phraseIndex]);
+  }, [phraseIndex, previousPhraseIndex]);
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -197,6 +206,20 @@ function HomeHero() {
           <source src={assetUrl('/assets/appa_motion.mp4')} type="video/mp4" />
           <a href={assetUrl('/assets/appa_motion.mp4')}>Watch the appa motion preview</a>
         </video>
+        <div className="hero-study hero-study-launch">
+          <div className="hero-study-card">
+            <video ref={launchVideo} className="hero-launch-video" autoPlay={!reducedMotion} muted loop playsInline preload="metadata" poster={assetUrl('/assets/appa-case-study-cover.png')}>
+              <source src={assetUrl('/assets/appa-start-with-one-small-step.mp4')} type="video/mp4" />
+            </video>
+          </div>
+        </div>
+        <div className="hero-study hero-study-modern-launch">
+          <div className="hero-study-card">
+            <video ref={modernLaunchVideo} autoPlay={!reducedMotion} muted loop playsInline preload="metadata" poster={assetUrl('/assets/modern8-bits-case-study-cover.png')}>
+              <source src={assetUrl('/assets/modern8-bits-launch.mp4')} type="video/mp4" />
+            </video>
+          </div>
+        </div>
       </div>
       <div className="hero-introduction">
         <h1 id="hero-title" aria-label={`${heroGreeting} ${heroTitle} ${heroPhrases.slice(0, -1).join(', ')} and ${heroPhrases.at(-1)}.`}>
@@ -206,7 +229,12 @@ function HomeHero() {
             <span ref={phraseFrame} className={previousPhraseIndex < 0 ? 'hero-roles' : 'hero-roles is-flipping'}>
               {heroPhrases.map((phrase, index) => {
                 const faceClass = index === phraseIndex ? 'is-current' : index === previousPhraseIndex ? 'is-outgoing' : undefined;
-                return <span className={faceClass} key={phrase}><span className="hero-phrase-emoji"><span>{heroPhraseEmojis[index]}</span></span>{phrase}</span>;
+                return <span className={faceClass} key={phrase}>
+                  <span className="hero-phrase-emoji"><span>{heroPhraseEmojis[index]}</span></span>
+                  <span className="hero-phrase-text">{Array.from(phrase, (letter, position) =>
+                    <span className="hero-phrase-letter" key={position} style={{ '--letter-delay': `${position * 8}ms` } as CSSProperties}>{letter}</span>
+                  )}</span>
+                </span>;
               })}
             </span>
           </span>
@@ -215,14 +243,6 @@ function HomeHero() {
       </div>
     </div>
   </section>;
-}
-function HeritageCover() {
-  return <div className="heritage-preview case-editorial">
-    <div className="heritage-cover-art" aria-hidden="true">
-      <img className="heritage-diamonds" src={assetUrl('/assets/heritage-schedule-diamonds-v2.png')} alt="" width={1672} height={941} />
-    </div>
-    <strong className="heritage-cover-title">Heritage Schedule</strong>
-  </div>;
 }
 function PaperlessCover({ project, className, loading = 'lazy' }: {
   project: (typeof projects)[number];
@@ -243,45 +263,87 @@ function ProjectCard({ index }: ProjectCardProps) {
   const preview = workPreviews[project.id];
   const artwork = preview ?? project.hero;
   const year = project.metadata.find(item => item.label === 'Year')?.value;
+  const company = project.metadata.find(item => item.label === 'Company')?.value;
   return <article className="project-card" data-project={project.id}>
     <div className="project-description">
-      <div className="project-meta">RIO TINTO</div>
+      <div className="project-meta">{company?.toUpperCase() ?? 'Independent project'}</div>
       <h3>{project.title}</h3>
       <p>{project.summary}</p>
-      <div className="project-meta">{year}</div>
+      {year && <div className="project-meta">{year}</div>}
       <a className="read-case" href={projectUrl(project.id)} aria-label={`Read ${project.title}`}>
         <span className="text-button-label">Read the case study</span><ArrowRight size={16} aria-hidden="true" />
       </a>
     </div>
     <ProjectKeywords tags={workKeywords[project.id]} />
-    <div className={`project-visual ${preview ? `project-visual-${index}` : 'project-visual-full'}`}>
-      <img src={assetUrl(artwork.src)} alt={artwork.alt} loading="lazy" {...(!preview && coverSize)} />
+    <div className={`project-visual${preview ? '' : ' project-visual-full'}`}>
+      <img src={assetUrl(artwork.src)} alt={artwork.alt} loading="lazy" {...(!preview && projectCoverSize(project))} />
     </div>
   </article>;
 }
 
+const workPrinciples = [
+  {
+    face: 'front',
+    title: 'Making sense of complexity',
+    copy: 'Give me an unfamiliar domain and I’ll get curious. I dig into how people work, why processes exist and where things get complicated. Often, the most useful clues are in the workarounds people have created for themselves.',
+  },
+  {
+    face: 'left',
+    title: 'Bringing people together',
+    copy: 'Users, stakeholders and engineers often see different sides of the same problem. I make those perspectives visible through maps, prototypes and conversations so we can agree on what matters and why.',
+  },
+  {
+    face: 'right',
+    title: 'Knowing what’s worth building',
+    copy: 'I’m comfortable questioning the brief, challenging my own ideas and letting go of features I like. I work with the team to find the smallest version that solves a meaningful problem for users and makes sense for the business.',
+  },
+  {
+    face: 'bottom',
+    title: 'Designing with AI and code',
+    copy: 'I started my career as a developer. Today, I use AI and code to explore ideas, test interactions and build working products. I also design the systems and rules that help AI make more consistent design decisions.',
+  },
+] as const;
+
 function HowIWork() {
+  type Face = (typeof workPrinciples)[number]['face'];
+  const [hoveredFace, setHoveredFace] = useState<Face>();
+  const [focusedFace, setFocusedFace] = useState<Face>();
+  const [selectedFace, setSelectedFace] = useState<Face>();
+  const activeFace = hoveredFace ?? focusedFace ?? selectedFace;
+
   return <section className="how-i-work" id="how-i-work" aria-labelledby="how-i-work-title">
-    <div className="container how-i-work-inner">
-    <h2 id="how-i-work-title">How I work</h2>
-    <ul className="work-principles" role="list">
-      <li>
-        <h3>Follow the work</h3>
-        <p>I start with how people get the job done today. The spreadsheet they keep open, the shortcut they rely on and the handover that slows them down show me where design can help.</p>
-      </li>
-      <li>
-        <h3>Get clear together</h3>
-        <p>I bring user needs, business goals and engineering constraints into the same conversation so we can agree on what to solve and why it matters.</p>
-      </li>
-      <li>
-        <h3>Make the first version count</h3>
-        <p>On Solver, the board was the part we needed to test first. I worked with engineers to defer drag and drop so we could learn whether the core workflow made sense.</p>
-      </li>
-      <li>
-        <h3>Build to learn</h3>
-        <p>I use AI and code to try ideas while they’re still easy to change. When I built appa, that meant trying different ways to help someone turn a vague goal into a first step.</p>
-      </li>
-    </ul>
+    <div className="container">
+      <h2 id="how-i-work-title">What you can count on me for</h2>
+      <div className="how-i-work-layout" data-face={activeFace}>
+        <div className="work-cube-stage" aria-hidden="true">
+          <div className="work-cube">
+            {workPrinciples.map(({ face, title }) =>
+              <span className="work-cube-face" data-side={face} key={face}>{title}</span>
+            )}
+            <span className="work-cube-face" data-side="back" />
+            <span className="work-cube-face" data-side="top" />
+          </div>
+        </div>
+        <ul className="work-principles" role="list">
+          {workPrinciples.map(({ face, title, copy }) =>
+            <li key={face} data-side={face}
+              onPointerEnter={event => {
+                if (event.pointerType === 'mouse' || event.pointerType === 'pen') setHoveredFace(face);
+              }}
+              onPointerLeave={() => setHoveredFace(undefined)}>
+              <h3><button type="button" aria-pressed={selectedFace === face}
+                onFocus={event => {
+                  if (event.currentTarget.matches(':focus-visible')) setFocusedFace(face);
+                }}
+                onBlur={() => setFocusedFace(undefined)}
+                onClick={() => setSelectedFace(current => current === face ? undefined : face)}>
+                {title}
+              </button></h3>
+              <p>{copy}</p>
+            </li>
+          )}
+        </ul>
+      </div>
     </div>
   </section>;
 }
@@ -368,8 +430,10 @@ const storyDefinitions = new Map<string, ReactNode>([
 ]);
 // Render story emphasis and definitions without executable HTML.
 function InlineText({ text }: { text: string }) {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((piece, i) => {
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https:\/\/[^\s)]+\))/g).map((piece, i) => {
     if (i % 2 === 0) return piece;
+    const link = piece.match(/^\[([^\]]+)\]\((https:\/\/[^\s)]+)\)$/);
+    if (link) return <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer">{link[1]}</a>;
     const term = piece.slice(2, -2);
     const definition = storyDefinitions.get(term);
     return definition ? <StoryDefinition key={i} term={term}>{definition}</StoryDefinition> : <strong key={i}>{term}</strong>;
@@ -503,7 +567,7 @@ function StoryTable({ headers, rows, label }: { headers: string[]; rows: string[
   </div>;
 }
 function StoryContent({ content, showPalmsComparison = false }: { content: string; showPalmsComparison?: boolean }) {
-  return content.split(/\n\s*\n/).filter(Boolean).map((block, i) => {
+  return content.trim().split(/\n\s*\n/).filter(Boolean).map((block, i) => {
     if (block.startsWith('### ')) return <h3 className="story-subheading" key={i}><InlineText text={block.slice(4)} /></h3>;
     if (block.startsWith('**How might we ') && block.endsWith('**')) return <blockquote className="palms-problem-quote" key={i}><p>{block.slice(2, -2)}</p></blockquote>;
     if (/^\*[^*]+\*$/.test(block)) return <p key={i}><em>{block.slice(1, -1)}</em></p>;
@@ -541,13 +605,41 @@ function CaseStudy({ id }: { id: ProjectId }) {
         </div>
       </aside>
       <article id="case-article" className="case-content" ref={articleRef}>
+        {isPaperlessMaintainer ? <PaperlessCover project={project} className="case-editorial" loading="eager" /> : <img className="case-editorial" src={assetUrl(project.hero.src)} alt={project.hero.alt} {...projectCoverSize(project)} />}
         <header className="case-intro">
           <div className="project-tags">{project.tags.map(tag => <span className="badge" key={tag}>{tag}</span>)}</div>
           <h1 id="case-title">{project.title}</h1>
           <p className="case-summary">{project.caseIntro ?? project.summary}</p>
-          <dl className="case-metadata">{project.metadata.map(m => <div key={m.label}><dt className="mono">{m.label}</dt><dd>{m.value}</dd></div>)}</dl>
+          {project.openingNote && <p className="case-summary">{project.openingNote}</p>}
+          {project.introNote && <p className="case-summary">{project.introNote}</p>}
+          {id === 'modern8-bits' && <div className="story-video-player">
+            <video className="story-video" autoPlay muted loop playsInline aria-label="Modern8-bits launch video">
+              <source src={assetUrl('/assets/modern8-bits-launch.mp4')} type="video/mp4" />
+              <a href={assetUrl('/assets/modern8-bits-launch.mp4')}>Watch the Modern8-bits launch video</a>
+            </video>
+          </div>}
+          {id === 'appa' && <div className="story-video-player appa-ipad">
+            <video className="story-video" autoPlay muted loop playsInline aria-label="appa: Start with one small step">
+              <source src={assetUrl('/assets/appa-start-with-one-small-step.mp4')} type="video/mp4" />
+              <a href={assetUrl('/assets/appa-start-with-one-small-step.mp4')}>Watch Start with one small step</a>
+            </video>
+          </div>}
+          {id !== 'appa' && id !== 'modern8-bits' && <dl className="case-metadata">{project.metadata.map(m => <div key={m.label}><dt className="mono">{m.label}</dt><dd>{m.value}</dd></div>)}</dl>}
+          {project.repositoryUrl && <a className="text-button" href={project.repositoryUrl} target="_blank" rel="noopener noreferrer"><GithubLogo className="resource-logo" size={18} weight="fill" aria-hidden="true" /><span className="text-button-label">Try on Github</span><ArrowRight size={16} aria-hidden="true" /></a>}
+          {project.links && <ul className="case-resource-links">
+            {project.links.map(({ label, url, icon }) => <li key={url}>
+              <a className="text-button" href={url} target="_blank" rel="noopener noreferrer">
+                {icon === 'storybook' && <svg className="resource-logo" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#ff4785" d="M4 2.4 19.5 1A1.5 1.5 0 0 1 21 2.5v19a1.5 1.5 0 0 1-1.6 1.5L4.2 22a1.5 1.5 0 0 1-1.4-1.5L2.3 4A1.5 1.5 0 0 1 4 2.4Z" />
+                  <path fill="#fff" d="M15.6 1.4v4.2l1.5-1.1 1.4 1V1.1Z" />
+                  <path fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" d="M14.8 9.2c-.7-1.8-5.5-2-5.5.8 0 2.7 5.7 1.8 5.7 5 0 3-5 3.3-6 1" />
+                </svg>}
+                {icon === 'github' && <GithubLogo className="resource-logo" size={18} weight="fill" aria-hidden="true" />}
+                <span className="text-button-label">{label}</span><ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </li>)}
+          </ul>}
         </header>
-        {id === 'rapid-discovery-ism' ? <HeritageCover /> : isPaperlessMaintainer ? <PaperlessCover project={project} className="case-editorial" loading="eager" /> : <img className="case-editorial" src={assetUrl(project.hero.src)} alt={project.hero.alt} {...coverSize} />}
         <div className="case-copy">
     {sections.map((section, i) => <section className={`story-section ${id === 'design-system-palms' && section.header === 'Background' ? 'palms-background' : id === 'design-system-palms' && section.header === 'My approach' ? 'palms-approach' : ''}`} id={`case-section-${i}`} key={section.header}>
       <div className="story-heading"><span className="mono">0{i + 1}</span><h2>{section.header}</h2></div>
@@ -568,7 +660,7 @@ function CaseStudy({ id }: { id: ProjectId }) {
       </a>}
       {index === 0 && section.header === 'Outcome' && <div className="case-gallery"><figure><img src={assetUrl('/assets/Group%2014.svg')} alt="Illustrative design system foundations" loading="lazy" /><figcaption>Design system foundations</figcaption></figure></div>}
     </section>)}
-    <p className="confidential-note">{isPaperlessMaintainer ? 'Some project details are confidential. The original service blueprint is shown with sensitive details blurred.' : 'Some details and original project visuals are confidential. The images shown are illustrative mock-ups created for public viewing and do not represent the actual work.'} You’re welcome to <a href={`mailto:${email}`}>email me</a> for a chat.</p>
+    {project.confidential && <p className="confidential-note">{isPaperlessMaintainer ? 'Some project details are confidential. The original service blueprint is shown with sensitive details blurred.' : 'Some details and original project visuals are confidential. The images shown are illustrative mock-ups created for public viewing and do not represent the actual work.'} You’re welcome to <a href={`mailto:${email}`}>email me</a> for a chat.</p>}
     <nav className="case-footer" aria-label="Case study navigation">
       <a className="button button-outline" href={previousProject ? projectUrl(previousProject.id) : `${import.meta.env.BASE_URL}#home`}>{previousProject && <CaretLeft size={16} aria-hidden="true" />}<span>{previousProject ? 'Previous case study' : 'Back to home'}</span></a>
       <a className="button" href={nextProject ? projectUrl(nextProject.id) : `${import.meta.env.BASE_URL}#home`}><span>{nextProject ? 'Next case study' : 'Back to home'}</span>{nextProject && <CaretRight size={16} aria-hidden="true" />}</a>
@@ -580,18 +672,112 @@ function CaseStudy({ id }: { id: ProjectId }) {
     </button>
   </main>;
 }
+function AboutPage() {
+  return <div className="about-page container" id="about">
+    <div className="leisure-layout"><LeisureCollage /></div>
+    <section className="about-editorial-copy" aria-labelledby="about-professional-title">
+      <p id="about-professional-title">I’m Ellen, a product designer who still thinks like an engineer.</p>
+      <p>I started my career as a software developer at Rio Tinto and eventually found my way into product design. I’ve always been curious about why people do things a certain way, especially when they’ve invented their own workarounds.</p>
+      <p>I particularly enjoy figuring out messy business processes and building design systems. There’s something satisfying about solving a problem once and making life easier for everyone who comes after.</p>
+      <p>Lately, I’ve been building my own products with AI. Sometimes I skip Figma altogether and go straight into code.</p>
+    </section>
+    <section className="about-editorial-copy" aria-label="In my free time">
+      <p>I love travelling and taking photos, especially when I’m surrounded by nature. I have a soft spot for animals, particularly cats, which is how I ended up volunteering at <a href="https://friendsofthepound.com/" target="_blank" rel="noreferrer">Friends of the Pound</a>.</p>
+      <p>Closer to home, I’m always up for a game of mahjong or a long catch up over coffee. Some of my closest friends are people I met through work, and we still make time for each other long after we’ve stopped working together.</p>
+    </section>
+  </div>;
+}
+
+function AboutFooter() {
+  const footer = useRef<HTMLElement>(null);
+  const line = useRef<SVGPathElement>(null);
+  const springFrame = useRef(0);
+  const point = useRef({ x: 500, y: 50 });
+
+  useEffect(() => () => cancelAnimationFrame(springFrame.current), []);
+  useLayoutEffect(() => {
+    if (window.location.hash === '#contact') footer.current?.scrollIntoView({ behavior: 'instant' });
+  }, []);
+
+  const draw = (x: number, y: number) => {
+    point.current = { x, y };
+    line.current?.setAttribute('d', `M 0 50 Q ${x} ${y} 1000 50`);
+  };
+
+  const pullLine = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    cancelAnimationFrame(springFrame.current);
+    const bounds = event.currentTarget.getBoundingClientRect();
+    draw((event.clientX - bounds.left) / bounds.width * 1000, (event.clientY - bounds.top) / bounds.height * 100);
+  };
+
+  const releaseLine = () => {
+    cancelAnimationFrame(springFrame.current);
+    const { x, y } = point.current;
+    if (y === 50 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      draw(500, 50);
+      return;
+    }
+    const start = performance.now();
+    const settle = (now: number) => {
+      const seconds = (now - start) / 1000;
+      if (seconds >= .7) {
+        draw(500, 50);
+        return;
+      }
+      const decay = Math.exp(-8 * seconds);
+      draw(500 + (x - 500) * decay, 50 + (y - 50) * decay * Math.cos(23 * seconds));
+      springFrame.current = requestAnimationFrame(settle);
+    };
+    springFrame.current = requestAnimationFrame(settle);
+  };
+
+  return <footer ref={footer} className="about-footer container" id="contact">
+    <h2>Thanks for visiting <img src={assetUrl('/assets/appa-character.svg')} alt="" width="80" height="68" /></h2>
+    <div className="about-elastic-line" aria-hidden="true" onPointerMove={pullLine}
+      onPointerLeave={releaseLine} onPointerCancel={releaseLine}>
+      <svg viewBox="0 0 1000 100" preserveAspectRatio="none" focusable="false">
+        <path ref={line} d="M 0 50 Q 500 50 1000 50" vectorEffect="non-scaling-stroke" />
+      </svg>
+    </div>
+    <nav className="about-footer-socials" aria-label="Social and contact links">
+      {socials.map(({ label, url }) =>
+        <a key={label} href={url} target={label === 'Email' ? undefined : '_blank'} rel="noreferrer">{label}</a>
+      )}
+    </nav>
+  </footer>;
+}
+
 export function App() {
-  const [activeSection, setActiveSection] = useState('home'), [activeTab, setActiveTab] = useState(0);
+  const [activeSection, setActiveSection] = useState('home');
+  const [footerInView, setFooterInView] = useState(false);
   const [theme, setTheme] = useState<Theme>(() => { try { return localStorage.getItem('ellen-theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; } });
+  const aboutUrl = `${import.meta.env.BASE_URL}about/`;
+  const isAboutPage = window.location.pathname.replace(/\/$/, '') === aboutUrl.slice(0, -1);
   const casePrefix = `${import.meta.env.BASE_URL}work/`;
   const requestedProject = window.location.pathname.startsWith(casePrefix)
     ? window.location.pathname.slice(casePrefix.length).replace(/\/$/, '')
     : new URLSearchParams(window.location.search).get('project');
   const projectId = projects.find(project => project.id === requestedProject)?.id ?? null;
+  useLayoutEffect(() => {
+    if (projectId || isAboutPage) return;
+    const section = window.location.hash.slice(1);
+    if (section === 'work' || section === 'how-i-work') {
+      // The target may not exist when the browser first resolves the fragment.
+      document.getElementById(section)?.scrollIntoView({ behavior: 'instant' });
+    }
+  }, [isAboutPage, projectId]);
   useEffect(() => { document.documentElement.dataset.theme = theme; try { localStorage.setItem('ellen-theme', theme); } catch { /* Preference storage is optional. */ } }, [theme]);
-  useEffect(() => { const project = projects.find(p => p.id === projectId); document.title = project ? `${project.folderTitle} — Ellen Wang` : 'Ellen Wang — Product Designer'; }, [projectId]);
+  useEffect(() => { const project = projects.find(p => p.id === projectId); document.title = project ? `${project.folderTitle} — Ellen Wang` : isAboutPage ? 'About Ellen — Ellen Wang' : 'Ellen Wang — Product Designer'; }, [projectId, isAboutPage]);
   useEffect(() => {
-    if (projectId) return;
+    if (projectId || isAboutPage) return;
+    const redirectLegacyAbout = () => {
+      const hash = window.location.hash;
+      if (hash !== '#about' && hash !== '#contact') return false;
+      window.location.replace(aboutUrl + (hash === '#contact' ? hash : ''));
+      return true;
+    };
+    if (redirectLegacyAbout()) return;
     const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section[id]'));
     let frame = 0;
     const updateActiveSection = () => {
@@ -607,14 +793,21 @@ export function App() {
         && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       if (atPageEnd) current = sections.at(-1)?.id ?? current;
       setActiveSection(current);
+      const lastSection = sections.at(-1);
+      setFooterInView(Boolean(lastSection && lastSection.getBoundingClientRect().bottom < window.innerHeight));
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(updateActiveSection); };
     updateActiveSection();
+    window.addEventListener('hashchange', redirectLegacyAbout);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
-  }, []);
-  const aboutTabs = [{ name: 'Professional' }, { name: 'Leisure' }];
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('hashchange', redirectLegacyAbout);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [aboutUrl, isAboutPage, projectId]);
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <header className={`site-header${projectId ? ' is-case-header' : ''}`}>
@@ -627,8 +820,9 @@ export function App() {
       </div>
     </header>
     {projectId ? <CaseStudy id={projectId} /> : <>
-    <SiteNav activeSection={activeSection} />
-    <main id="main">
+    <SiteNav activeSection={isAboutPage ? 'about' : activeSection} isAboutPage={isAboutPage} hidden={footerInView} />
+    <main id="main" className={isAboutPage ? 'about-grid-page' : 'home-reveal-content'} aria-label={isAboutPage ? 'About Ellen' : undefined}>
+      {!isAboutPage ? <>
       <HomeHero />
       <section className="work-section" id="work" aria-labelledby="work-title">
         <div className="container">
@@ -637,9 +831,23 @@ export function App() {
         </div>
       </section>
       <HowIWork />
-      <section className="expertise-section container" id="about" aria-labelledby="expertise-title"><div className="expertise-card"><div className="expertise-top"><div><h2 id="expertise-title">About Ellen {activeTab === 1 ? <span className="inline-accent leisure-accent" aria-hidden="true"><Heart weight="bold" /></span> : <InlineAccent tone="cyan" Icon={Eye} />}</h2></div><ExpertiseTabs items={aboutTabs} activeTab={activeTab} onChange={setActiveTab} /></div><div id="expertise-panel" className="expertise-panel about-me-panel" role="tabpanel" aria-labelledby={`expertise-tab-${activeTab}`} tabIndex={0}>{activeTab === 0 ? <div className="about-me-content"><div className="about-layout"><div className="about-title"><h2 id="about-title">Curious by nature.<br />Practical by design.</h2><div className="about-signature"><img src={assetUrl('/assets/logo_in_circle.svg')} alt="" width="64" height="64" /><span>Ellen Wang<br /><span className="muted">Product designer | Design engineer | Specialty in Design system | Engineer background</span></span></div></div><div className="about-copy"><p className="about-lead">I’m a product designer with a technical background, specialising in complex digital products.</p><p>I work across research, product strategy, interaction design and design systems to turn complex workflows into scalable experiences that users and engineering teams can understand.</p><p className="about-location"><MapPin size={20} /> Based on the Gold Coast, Australia.</p><div className="about-links" id="contact">{socials.map(({ label, url, Icon }) => <a key={label} href={url} target={label === 'Email' ? undefined : '_blank'} rel="noreferrer"><Icon size={20} aria-hidden="true" />{label}</a>)}</div></div></div><div className="principle-row"><span>People first.</span><span>Clarity always.</span><span>Built together.</span></div></div> : <div className="about-me-content"><div className="about-layout leisure-layout"><div className="leisure-content"><div className="about-title"><h2 className="about-lead">Love nature.<br />Love connection.</h2></div><div className="about-copy leisure-copy"><p>Outside of designing, I love travelling, taking photos and playing mahjong. <span className="leisure-sticker leisure-sticker-mahjong" aria-hidden="true"><img src={assetUrl('/assets/leisure/mahjong-emoji.svg')} alt="" width="20" height="20" /></span></p><p>I love all kinds of animals, especially cats. <span className="leisure-sticker leisure-sticker-cat" aria-hidden="true">🐱</span> I currently volunteer at <a href="https://friendsofthepound.com/" target="_blank" rel="noreferrer">Friends of the Pound</a>, caring for the little ones and helping them find their forever homes.</p><p>I also love meeting people and building connections whenever I can. Some of my former colleagues have become friends, and we catch up regularly over coffee. <span className="leisure-sticker leisure-sticker-coffee" aria-hidden="true"><img src={assetUrl('/assets/leisure/coffee-emoji.svg')} alt="" width="20" height="20" /></span></p></div></div><LeisureCollage /></div></div>}</div></div></section>
+      </> : <AboutPage />}
     </main>
-    <footer className="site-footer container"><span>© {new Date().getFullYear()} Ellen Wang</span><p>Designed by me. Built with Codex and shipped on Vercel</p><div>{socials.map(({ label, url }) => <a key={label} href={url} target={label === 'Email' ? undefined : '_blank'} rel="noreferrer">{label}</a>)}</div></footer>
+    {isAboutPage ? <AboutFooter /> : <footer className="home-reveal-footer">
+      <div className="container">
+        <div className="footer-link-columns">
+          <nav aria-label="Footer navigation">
+            <a href="#home">Home</a>
+            <a href="#work">Work</a>
+            <a href={aboutUrl}>About</a>
+          </nav>
+          <div className="footer-social-links">{socials.map(({ label, url }) =>
+            <a key={label} href={url} target={label === 'Email' ? undefined : '_blank'} rel="noreferrer">{label}</a>
+          )}</div>
+        </div>
+      </div>
+      <div className="footer-wordmark" aria-hidden="true">Ellen</div>
+    </footer>}
     </>}
   </>;
 }

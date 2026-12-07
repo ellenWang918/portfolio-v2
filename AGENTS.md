@@ -12,13 +12,13 @@ Layer a faint drafting grid of thin vertical and horizontal rules over the Home 
 
 Centre the Home introduction within a composition of four public artefacts from Ellen’s projects. Give the artefacts subtle mouse tracking on desktop and keep them static with reduced motion. Keep the opening copy clear of the artefacts at all widths. Use the blue floating navigation with Home, Work, How I work and About. Present Selected work as alternating editorial rows on desktop and a single stack on mobile, and use a dark section for How I work. These homepage directions take precedence over earlier visual notes below.
 
-Rotate the Home phrase and its emoji tile together with a 480ms backward 3D cube flip. Give the incoming emoji a small bounce and tilt inside its tile as the phrase lands. Keep the rounded outline centred and animate its width to fit each phrase with a slightly springy 480ms transition. Show the first phrase without motion for reduced motion.
+Rotate the Home phrase with a staggered letter-by-letter backward 3D swap based on the Fancy Components reference. Flip the emoji tile as the letters swap and give the incoming emoji a small bounce and tilt. Keep the rounded outline centred. Widen it as the swap begins and delay narrowing until the outgoing letters have mostly turned. Show the first phrase without motion for reduced motion.
 
 For portfolio prose, avoid hyphenated wording and dash punctuation where natural wording, commas or full stops can express the same meaning. Preserve the wording and punctuation of approved copy.
 
-Use four generously sized artwork previews in the Home hero on desktop and mobile, with a distinct size for each. Make the PALMS button states cover the largest and the Solver Kanban cover the second largest. Use the solid-background Heritage Schedule cover and sage Paperless Maintainer cover at smaller sizes. Show each image in full at its original aspect ratio.
+Use four generously sized artwork previews in the Home hero on desktop and mobile, with a distinct size for each. Make the PALMS button states cover the largest and the Solver Kanban cover the second largest. Use the deep blue Heritage Schedule cover and sage Paperless Maintainer cover at smaller sizes. Show each image in full at its original aspect ratio.
 
-Keep the tilted artwork around the centred Home introduction. Overlay four independent collaborator cursors around the hero artwork: User, Engineer, Stakeholder and Business analyst. Use vivid Figma-inspired colours for the cursors: green for User, yellow for Engineer, hot pink for Stakeholder and violet for Business analyst. Start cursor movement as soon as the homepage loads. Keep the cursor icons, labels and comment bubble above the hero artwork and headline throughout their movement. Have them roam across the full Home hero, choosing random destinations clear of the introduction, with pauses of roughly eight to fourteen seconds. Periodically have the User cursor move to the right edge of the rotating phrase frame, follow its resizing while paused and type “I like this ❤️” in a green comment bubble directly below the cursor icon, at the usual User label position. Move the cursor and bubble together below the introduction when there is insufficient side space. Keep the cursors static with reduced motion. The flat gallery layout explored with xyhan.com was reverted.
+Keep the artwork level around the centred Home introduction. Overlay four independent collaborator cursors around the hero artwork: User, Engineer, Stakeholder and Business analyst. Use vivid Figma-inspired colours for the cursors: green for User, yellow for Engineer, hot pink for Stakeholder and violet for Business analyst. Start cursor movement as soon as the homepage loads. Keep the cursor icons, labels and comment bubble above the hero artwork and headline throughout their movement. Have them roam across the full Home hero, choosing random destinations clear of the introduction, with pauses of roughly eight to fourteen seconds. Periodically have the User cursor move to the right edge of the rotating phrase frame, follow its resizing while paused and type “I like this ❤️” in a green comment bubble directly below the cursor icon, at the usual User label position. Move the cursor and bubble together below the introduction when there is insufficient side space. Keep the cursors static with reduced motion. The flat gallery layout explored with xyhan.com was reverted.
 
 Fill the first viewport with the Home hero and header. Let the hero grow when its content needs more space.
 
@@ -26,11 +26,23 @@ Frame the primary blue rotating Home phrase in a softly rounded translucent fram
 
 Use square corners for case-study header artwork on desktop and mobile.
 
+Keep the gap between case-study header artwork and the chips at 16px to 24px across screen sizes.
+
+Keep 24px between each case-study title and its first summary paragraph.
+
+Use modern8-bits-case-study-cover.png for the Modern8-bits homepage card and case-study header.
+
+Show modern8-bits-launch.mp4 in the Home hero's inner artwork track and below the Modern8-bits case-study summary. Autoplay it muted on a loop without a toolbar, with a static Home preview in reduced motion.
+
+Omit the metadata section from the appa and Modern8-bits case-study headers.
+
+Show appa-start-with-one-small-step.mp4 in a responsive iPad mockup after the appa case summary and before its GitHub link. Preserve the video's full frame and autoplay it muted on a loop without a playback toolbar.
+
 Use the approved Riotters-inspired covers for PALMS Design System and Solver in Selected work and their case-study headers. Use palms-button-states-cover.png and solver-kanban-cover.png, respectively. Show the full widescreen artwork at rest with square corners and no title overlays. Preserve the existing case-study story images.
 
 Use each project's summary as the paragraph beneath its heading on the homepage Selected work card.
 
-Order published projects as 01 PALMS Design System, 02 Solver, 03 Heritage Schedule and 04 Paperless Maintainer across homepage cards, case-study navigation and previous/next links. Keep each project's existing artwork colours, copy and routes, and keep the About Product tab's related project linked to Heritage Schedule.
+Order published projects as 01 appa, 02 Modern8-bits, 03 PALMS Design System, 04 Solver, 05 Heritage Schedule and 06 Paperless Maintainer across homepage cards, case-study navigation and previous/next links. Keep each project's existing artwork colours, copy and routes, and keep the About Product tab's related project linked to Heritage Schedule.
 
 Use Paperless Maintainer as the case-study page heading and as the project name on the homepage Work card, desktop and compact project navigation, browser title and accessible artwork descriptions. Put “Helping a maintenance product team define digital checklist requirements by mapping the inspection service” in the case-summary paragraph directly beneath the page heading. Open the Summary section with the supplied introduction about scattered inspection findings. Keep the business-process-improvement-plm route, cover artwork and tags.
 
@@ -54,7 +66,7 @@ Place Testing immediately after Design in Rapid Discovery & Prototyping, with th
 
 Show public/assets/configuration-update-prototype-flow-v5-horizontal.png immediately below all Design text in Rapid Discovery & Prototyping, at full article width with its intrinsic proportions and a full-size image link. Trim about 54 source pixels of empty space from the top of the displayed image, scaling the crop with its width; keep the original asset and full-size link intact.
 
-Use public/assets/heritage-schedule-cover-v1.png for the Rapid Discovery & Prototyping case-study header and its Selected work card and related-project previews. Match the supplied Ramp reference's quiet, pale warm-grey treatment, with a crisp centred Heritage Schedule title over a softly faded dotted double diamond. Show the complete artwork in homepage tiles without category or number overlays. Preserve the artwork's intrinsic proportions, existing hover motion and story content.
+Use heritage-schedule-cover-v1.png in the Home hero. Use public/assets/heritage-schedule-blue-cover.png for the Heritage Schedule Selected work card, related project previews and case-study header. Use the supplied deep blue planning workspace artwork at its intrinsic proportions and keep the case-study header static. Preserve the original story artwork.
 
 Start Rapid Discovery & Prototyping with Executive summary, followed immediately by Background. Use three summary paragraphs drawn from the case study: the fragmented heritage scheduling workflow and phase-one feasibility study; the ten-week collaboration with a senior designer, persona, component library and prototype covering twelve user stories; and three usability sessions with four users, research and next steps documented in Confluence, and development handover in Figma. Keep Background's approved two-paragraph narrative covering Heritage Planning's consultation with Traditional Owners, survey and meeting coordination, and the difficulty of maintaining connected schedules across spreadsheets and planning tools.
 
@@ -75,13 +87,13 @@ Make the hero background span the full page width at every screen size. Keep the
 
 Start the Home introduction with the headline, with the greeting on its first line. Omit the wave emoji.
 
-Show Selected work immediately after the Home introduction, followed by How I work and About Ellen. Display project previews in Selected work. Use four short first person entries in How I work covering existing workflows, team alignment, first release scope and AI assisted prototyping.
+Show Selected work immediately after the Home introduction, followed by How I work. Place About Ellen on its own /about/ page. Display project previews in Selected work. Use four short first person entries in How I work covering existing workflows, team alignment, first release scope and AI assisted prototyping.
 
 Keep routine completion updates concise and omit preview images unless the user asks for one or a visual explanation is needed.
 
 Keep the pill navigation fixed at the bottom centre of the viewport on desktop and mobile, with safe-area spacing and enough footer clearance to keep links accessible.
 
-Keep About selected in the bottom navigation at the end of the homepage. Resume normal section tracking when scrolling upward.
+Keep About selected on /about/. On the homepage, track Home, Work and How I work as the visitor scrolls.
 
 Give the sticky homepage header and its inner container a borderless surface that fades from the solid page colour into translucent blurred glass.
 
@@ -97,6 +109,8 @@ Use a right arrow (→) after "Explore a related project" in the Expertise secti
 
 Keep text-button labels stationary. On hover and keyboard focus, reveal a 1px dot centred beneath the label, then extend it symmetrically into a thin 1px underline; glide the arrow 8px right over 240ms. Reverse on exit and respect reduced-motion preferences.
 
+Use the Fancy Components From center underline on the Selected work links. Grow the line from its midpoint as soon as the link is hovered or keyboard-focused, then retract it toward the midpoint on exit. Preserve the arrow motion and reduced-motion support.
+
 Do not show a circular plus overlay on case-study cards, including on hover, keyboard focus, and mobile.
 Use a soft cyan/lime glow in the full-width Work section background, matching the Home hero's colours and opacity, with the content kept inside its existing centred container. Preserve the original individual artwork colours on the Work cards. The glow belongs to the section background, not the cards.
 
@@ -106,6 +120,8 @@ Use the first full-page case-study layout, as confirmed by the user: "ELLEN WANG
 Omit the case-study sidebar tagline, "Complex products. Clear experiences."
 Leave no horizontal grid gap between the case-study project sidebar and the article; the article starts immediately beside the sidebar divider on desktop and tablet.
 Keep the case-study toolbar's bottom padding compact: 12px on desktop and tablet, and 10px on mobile.
+
+Omit top padding on the case-study page at all viewport widths.
 Use these exact bottom case-study navigation labels: first case study, Back to home and Next case study; middle case studies, Previous case study and Next case study; last case study, Previous case study and Back to home. Link previous and next to adjacent published projects in order, without wrapping from last to first, and link Back to home to the Home anchor.
 Place a 16px left chevron before Previous case study, matching the right chevron after Next case study. Keep decorative chevrons hidden from assistive technology.
 Keep footer chevrons vertically centred with their labels, using matching label spans and non-shrinking 16px icons. Preserve the original outlined previous button, filled next button, natural desktop widths, typography, padding, and mobile layout.
@@ -114,7 +130,7 @@ Show a thin reading-progress bar fixed at the top of every case-study page, alig
 
 Use IBM Plex Sans for tag/chip labels, with compact padding of 2px vertically and 10px horizontally.
 
-Order the pill menu and page sections as Home, Work, How I work, About.
+Order the pill menu as Home, Work, How I work, About. About links to its own page.
 Start About with its main heading. Omit numbered section labels and their extra spacing.
 
 Use a Home to Selected work gap of 75.2px on desktop, 84.8px on wide desktop, 65.6px on tablet and 52.8px on mobile. Preserve internal component spacing and bottom navigation clearance.
@@ -137,11 +153,11 @@ At case-study viewport widths of 1055px and below, use a single-column layout wi
 
 Customer Analysis is archived, not a published case study. Keep its complete content and outcome in archive/case-studies/customer-data-analysis-commercial.json and preserve its artwork assets. Exclude it from public case-study routes, Work cards, project navigation, and next-project links.
 
-Place an Email link with an envelope icon immediately after GitHub in the About Ellen Professional tab. Omit the standalone Contact section and its pill. Keep the existing #contact anchor on the links row for direct visits.
+Place an Email link with an envelope icon immediately after GitHub in the About Ellen Professional tab. Omit the standalone Contact section and its pill. Keep the #contact anchor on the links row on /about/. Redirect legacy homepage #about and #contact links to the About page.
 
-Use “Designed by me. Built with Codex and shipped on Vercel” as the homepage footer credit.
+Omit the copyright and build credit from the portfolio footers.
 
-The former Expertise section is now About, with tabs ordered Professional, Leisure. Professional replaces the About me pill label and is selected initially; preserve all content from the former separate About section in that tab. Leisure replaces Design system and uses the approved “Love nature. Love connection.” heading and three personal paragraphs about travel, photography, mahjong, volunteering at a cat shelter, and friendships. Use “Outside of designing, I love travelling, taking photos and playing mahjong.” as the opening paragraph and omit the separate mahjong reflection paragraph. Use separate animal-volunteering and friendship paragraphs. Link Friends of the Pound to https://friendsofthepound.com/, add a small cat emoji sticker after the mention of cats, and a coffee emoji sticker after the friendship paragraph. At 1056px and above, show all seven Leisure photos on one hanging line across the card above the heading and paragraphs. At 1055px and below, preserve the two-line gallery beneath the text with natural spacing. Replace the old design-system copy, chips, project link and artwork in Leisure. Remove the Research and Product tabs and separate About section. The bottom navigation and page order are Home, Work, How I work, About.
+The former Expertise section is now About, with tabs ordered Professional, Leisure. Professional replaces the About me pill label and is selected initially; preserve all content from the former separate About section in that tab. Leisure replaces Design system and uses the approved “Love nature. Love connection.” heading and three personal paragraphs about travel, photography, mahjong, volunteering at a cat shelter, and friendships. Use “Outside of designing, I love travelling, taking photos and playing mahjong.” as the opening paragraph and omit the separate mahjong reflection paragraph. Use separate animal-volunteering and friendship paragraphs. Link Friends of the Pound to https://friendsofthepound.com/, add a small cat emoji sticker after the mention of cats, and a coffee emoji sticker after the friendship paragraph. At 1056px and above, show all seven Leisure photos on one hanging line across the card above the heading and paragraphs. At 1055px and below, preserve the two-line gallery beneath the text with natural spacing. Replace the old design-system copy, chips, project link and artwork in Leisure. Remove the Research and Product tabs and separate About section. Keep the bottom navigation order Home, Work, How I work, About.
 
 Keep About pill tab labels vertically centred with the original menu height and fluid highlight. Use 8px vertical tab padding on desktop/tablet and 9px on mobile, without an active-item dot.
 
@@ -183,7 +199,7 @@ Use IBM Plex Sans everywhere previously styled with IBM Plex Mono, through --fon
 
 Omit the case-highlight outcome block from every case-study page. Preserve the outcome content in project records and story sections.
 
-Use PALMS Design System for the first case-study project navigation label (01 PALMS Design System), in both desktop sidebar and compact navigation.
+Use PALMS Design System for the case-study project navigation label (03 PALMS Design System), in both desktop sidebar and compact navigation.
 
 Use CASE STUDIES as the case-study sidebar heading instead of THE PROJECTS.
 
@@ -274,7 +290,7 @@ For the Heritage Schedule film, use https://www.rachelchen.tech/projects/earth/e
 
 Omit the homepage footer's Back to top button. Preserve the case-study Back to top controls.
 
-Preserve Heritage Schedule's pale warm-grey artwork and faded dotted double diamond, with a stationary centred title in the primary header font, Space Grotesk. Use heritage-schedule-diamonds-v2.png as the text-free artwork layer and retain heritage-schedule-cover-v1.png. Use heritage-diamond-breathing-v4.mp4: animate only the size of a local cluster of the original dots with a clearly visible breathing feeling (呼吸感) as the area follows the diamond outline. The former 22% growth was too subtle: use a broader local area with dot diameters varying from 45% to 160% of their original size, blending to unchanged dots at the edges. Preserve the original grey dot colours; do not animate colour, brightness or opacity, and do not add light effects or halos. Keep the muted inline video's ten-second continuous loop while the homepage card is hovered with a fine pointer or keyboard-focused; stop and reset on exit. Keep the title stationary. On fine-pointer hover or keyboard focus, gently enlarge the full double-diamond artwork layer to 106% over 500ms, including its breathing video; reverse on exit while keeping the tile and title fixed. Use the static cover without enlargement for reduced motion and touch-only devices, and keep the case-study header static. Preserve the source-dot animation renderer in scripts/render-heritage-diamond-video.py and previous video versions.
+Retain the previous Heritage Schedule covers, breathing videos and source-dot animation renderer in scripts/render-heritage-diamond-video.py.
 
 Use three adjacent panels for homepage case-study cards on desktop: project summary and case-study link on the left, draggable gravity pills using the project keywords in the middle, and full project artwork on the right. Stack the panels on smaller screens, keep keywords readable with reduced motion, and keep the keyword interaction independent of case-study navigation.
 
@@ -302,3 +318,59 @@ Give the Engineer, Stakeholder and Business analyst cursors one typed comment pe
 Show only one hero cursor comment at a time, including the User comment. Keep the full message visible for 4.5 seconds after typing.
 Use 14px IBM Plex Sans with a 1.2 line height for the bottom navigation labels.
 At 375px and below, use 13px for the bottom navigation labels so How I work fits.
+
+Publish appa first at /work/appa. Use “appa” as its title and “A calendar that helps me start again” as its description on the homepage card and case study. Identify it as an independent project from Sep 2026 to present, with a Windows desktop preview and a link to its GitHub repository. Preserve the approved case-study copy and source links.
+
+Use the supplied appa cloud and desk calendar artwork at public/assets/appa-case-study-cover.png for the homepage card and case study cover. Show the full image at its original proportions.
+
+Let case-summary paragraphs use the full width of the case-study article.
+
+Align the case-study body with the cover and summary by using the full article width for case-copy.
+
+Use the case-copy top padding as the gap before the first story heading. Omit the first story section's top margin and trailing metadata margin when metadata ends the introduction.
+
+Extend every case-study cover left to the sidebar divider at desktop widths. Preserve the article text inset, the cover proportions and the compact layout gutters.
+
+Use two concentric tracks around the Home headline. Put the four enterprise case-study covers on the outer track and the appa and Modern8-bits covers, character animation and launch videos on the inner track. Stagger the previews, keep the tracks in sync, and pause both together on hover. Keep the previews upright throughout both orbits and static with reduced motion.
+
+Open external web links in a new tab. Keep internal navigation in the current tab and preserve the existing full-size image link behavior.
+
+Use AI Calendar, Desktop application, AI native product, Habit change and Brand design as the appa Selected work keywords, in that order.
+
+Use Design system, AI native thinking, Storybook, Components and AI workflow as the Modern8-bits Selected work keywords, in that order.
+
+Include Cross-functional collaboration as the fifth PALMS Design System Selected work keyword.
+
+Use a soft lavender background (#D9CEFF) and dark text for the fifth Selected work keyword pill.
+
+Use Workflow digitisation as the fifth Solver Selected work keyword and Scheduling consolidation as the fifth Heritage Schedule Selected work keyword.
+
+Give the Home emoji tiles soft periwinkle (#DDE3FF), pale mint (#DDF2D8), warm apricot (#FFE2C6) and soft rose (#F8DFED), in phrase order, with a faint upper-left highlight.
+
+Use .085em vertical padding for the rotating Home headline pill.
+
+Set the Home supporting copy to black in light mode and the light ink token in dark mode. Use a responsive 15px to 18px font size.
+
+Give the portrait appa motion video a slightly wider orbit than the other inner previews so it sits farther from the Home introduction.
+
+Use the heading What you can count on me for and the four approved strength descriptions in How I work. Keep the dark container and left-aligned heading. Place two cards on each side of the central 3D CSS cube on desktop. Start the cube at an angle showing its front, side and underside. Turn each title face forward on card hover, keyboard focus or selection, with reduced-motion support. On narrower screens put the cube above the cards.
+
+Rotate the How I work cube slowly when idle. Pause the idle rotation while a strength face is active and keep the idle cube still with reduced motion.
+
+Give How I work cards a soft blue outer glow on hover and keyboard focus.
+
+Use a static blue spotlight and faint drafting lines behind the How I work cube, fading toward the cards so their hover glow stays distinct.
+
+Use the Fancy Components sticky footer reveal on Home. Let the dark How I work section reveal a light footer with primary blue type. Put two right-aligned link columns in the upper right and crop the oversized serif Ellen wordmark at the bottom edge, following the supplied footer reference. Preserve the footer contact links, and use normal scrolling with reduced motion.
+
+On desktop, use 32px to 56px top padding on the Home reveal footer. Hide the floating navigation while any of the Home footer is visible and restore it when scrolling back above the footer.
+
+Use the solid sage paperless-maintainer-sage-cover.png artwork for Paperless Maintainer in both the Home hero and Selected work.
+
+Use the same centre-out underline on the Home footer links as on Read the case study, including keyboard focus and reduced motion.
+
+On /about/, start with the seven-photo hanging gallery, followed by the approved professional introduction and the free-time paragraphs. Omit the display heading. Use a white background in light mode and the same full-width drafting grid as Home. Keep the original photo viewer. Keep social links out of the About body. End About with a Thanks for visiting footer with the original appa character beside the heading and LinkedIn, GitHub and Email below the elastic line. Keep the line still for reduced motion and route legacy Contact links to this footer.
+
+Use normal body typography for the opening professional sentence on About.
+
+Keep the About footer compact, use appa's existing Curious loop beside Thanks for visiting, render the elastic line black in light mode and light in dark mode, and right-align the social links.

@@ -6,9 +6,12 @@ const projects = JSON.parse(await readFile(new URL('../src/data/projects.json', 
 
 for (const { id } of projects) {
   if (!/^[a-z0-9-]+$/.test(id)) throw new Error(`Invalid static project ID: ${id}`);
-  const directory = new URL(`work/${id}/`, client);
+}
+
+for (const route of ['about/', ...projects.map(({ id }) => `work/${id}/`)]) {
+  const directory = new URL(route, client);
   await mkdir(directory, { recursive: true });
   await copyFile(new URL('index.html', client), new URL('index.html', directory));
 }
 
-console.log(`Prepared ${projects.length} static case-study routes in ${fileURLToPath(client)}`);
+console.log(`Prepared About and ${projects.length} static case-study routes in ${fileURLToPath(client)}`);
