@@ -2,17 +2,19 @@ import { useLiquidPill } from './useLiquidPill';
 
 const items = [
   ['home', 'Home'],
-  ['about', 'About'],
   ['work', 'Work'],
-  ['contact', 'Contact'],
+  ['how-i-work', 'How I work'],
+  ['about', 'About'],
 ] as const;
 
-export function CapsuleNav({ activeSection }: { activeSection: string }) {
+export function SiteNav({ activeSection }: { activeSection: string }) {
   const pill = useLiquidPill<HTMLElement>(activeSection);
-  return <nav ref={pill.containerRef} className="capsule-nav" aria-label="Main navigation" onPointerLeave={pill.onPointerLeave}>
+  return <nav ref={pill.containerRef} className="site-nav" aria-label="Main navigation" onPointerLeave={pill.onPointerLeave}>
     <span ref={pill.pillRef} className="nav-pill" aria-hidden="true" />
     {items.map(([id, label]) => <a key={id} href={`#${id}`}
       aria-current={activeSection === id ? 'location' : undefined}
-      {...pill.getItemProps(id)}>{label}</a>)}
+      {...pill.getItemProps(id)}>
+      <span>{label}</span>
+    </a>)}
   </nav>;
 }

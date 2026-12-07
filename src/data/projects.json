@@ -9,8 +9,8 @@
     },
     "summary": "Auditing and maintaining the design system and workflow for an enterprise travel platform to reduce misalignment and establish design governance.",
     "hero": {
-      "src": "/assets/design-system-editorial.svg",
-      "alt": "Design System project hero"
+      "src": "/assets/palms-button-states-cover.png",
+      "alt": "PALMS Design System illustrated as a sculptural panel of button states"
     },
     "tags": [
       "Design System",
@@ -74,8 +74,8 @@
     },
     "summary": "Designing and validating a Kanban workflow for Rio Tinto’s continuous improvement platform.",
     "hero": {
-      "src": "/assets/feature-improvement-editorial.svg",
-      "alt": "Solver Action Management project hero"
+      "src": "/assets/solver-kanban-cover.png",
+      "alt": "Solver's four-column Kanban board with a red-edged action card in the foreground"
     },
     "tags": [
       "User Research",
@@ -234,14 +234,15 @@
     "id": "business-process-improvement-plm",
     "title": "Paperless Maintainer",
     "folderTitle": "Paperless Maintainer",
+    "caseIntro": "Helping a maintenance product team define digital checklist requirements by mapping the inspection service",
     "folderArtwork": {
       "src": "/assets/service-design-drawing.svg",
       "alt": "Paperless Maintainer drawing"
     },
     "summary": "A mobile maintenance product that digitises field workflows and connects with enterprise systems.",
     "hero": {
-      "src": "/assets/service-design-editorial.svg",
-      "alt": "Paperless Maintainer project hero"
+      "src": "/assets/paperless-maintainer-sage-cover.png",
+      "alt": "Paperless Maintainer cover with sage blueprint lanes, paper notes and a cyan handover path"
     },
     "tags": [
       "Service Design",
@@ -264,40 +265,46 @@
     ],
     "story": [
       {
-        "header": "Overview",
-        "content": "The existing product was an Android mobile based digitalised maintenance paperword application. It allowed field personnel to view digital work orders and attachments and record maintenance information that would traditionally be pure paper based and handled through a central enterprise asset management system. \n\nAlthough core maintenance activities had already been digitised, checklist related workflows remained fragmented across paper forms, digital PDF editor and specialised systems."
+        "header": "Summary",
+        "content": "Inspection findings were scattered across paper forms, annotated PDFs and separate tools. I mapped the service around those checklists to show where information was created, handed over and used.\n\nAs part of a discovery study spanning eight business groups, I created a service blueprint of the inspection process. It brought frontline tasks together with the people and systems supporting them, from preparing checklists to reviewing completed work.\n\nMy contribution made manual handovers and gaps in data capture visible within the wider workflow. Alongside the team’s research synthesis, the blueprint documented the problems and dependencies that a digital checklist solution needed to address."
       },
       {
-        "header": "Background",
-        "content": "PLM’s Digital Checklist initiative aimed to improve how frontline maintainers and operators carried out inspections and recorded their findings. Existing paper checklists and annotated PDFs were difficult to complete, update, and review, while the information captured was often hard to access and reuse.\n\nBefore defining a solution, the team needed to understand how different business groups created, managed, completed, and used checklists. The research explored these workflows, tested stakeholder assumptions, and identified users’ needs and pain points. Its purpose was to give product and technical teams an evidence-based direction for the digital checklist solution."
+        "header": "Problem framing",
+        "content": "Maintainers and operators used checklists to inspect equipment and record issues. Supervisors needed those findings to understand what had been checked and arrange follow-up work. Existing processes relied on a mix of paper and digital documents, and recorded information was often difficult to retrieve or reuse.\n\nThe team also needed to understand how checklist creation and updates worked across different business groups. A change could involve several people and systems before reaching the person performing the inspection.\n\nOur synthesis grouped 50 coded findings into four problem areas:",
+        "table": {
+          "headers": ["Problem area", "Counts"],
+          "rows": [
+            ["Checklist modification", "22"],
+            ["Reporting and access to data", "19"],
+            ["Interface usability", "6"],
+            ["Training and work instructions", "3"]
+          ]
+        },
+        "afterTable": "Checklist modification and reporting accounted for 41 of the 50 findings. This gave us a reason to examine the authoring process and the use of inspection data alongside the experience of completing a checklist."
       },
       {
-        "header": "Challenge",
-        "content": "Different business groups created, managed, and completed inspections in different ways. They used a mix of paper forms, annotated PDFs, and specialist tools, with varying requirements for approvals, data capture, and reporting.\n\nThe team lacked a clear understanding of this end-to-end process: who was involved, where problems occurred, and which needs were shared across groups. We needed to build that understanding before deciding what the digital checklist solution should support and where to focus first."
+        "header": "Role & team",
+        "content": "I contributed to interviews and research synthesis, with responsibility for creating the service blueprint. I mapped the current process and brought pain points into the stages where people encountered them.\n\nI worked with other designers and colleagues in product ownership, business analysis and solution architecture. Frontline staff, supervisors and subject-matter specialists provided the operational knowledge behind the research."
       },
       {
-        "header": "What we accomplished",
-        "content": "Through the discovery, we:\n\n- **Gathered evidence across the business:** conducted 16 interviews across eight business groups to understand their inspection workflows and needs.\n- **Identified four main problem areas:** checklist modification, reporting, interface usability, and training/work instructions.\n- **Made the findings actionable:** developed problem statements, documented shared and group-specific requirements, and presented the findings to support product and technical decisions.\n\nMy key contribution was **creating a service blueprint** that connected the team’s research findings into a complete view of the inspection process.\n\nI mapped frontline activities alongside the people, systems, and supporting processes behind them, from checklist creation and work assignment to completing inspections and storing results. This made fragmented workflows, manual handovers, and gaps in data capture visible in one place.\n\nThe blueprint brought individual pain points into context, giving the team a clearer view of where problems occurred and where improvements could be explored."
+        "header": "Approach",
+        "content": "The team conducted 16 interviews across eight business groups. We explored how people created and managed checklists, carried out inspections, and used the information afterwards. We also tested assumptions about existing processes and tools.\n\nUsing those findings, I built a service blueprint that placed frontline activities alongside visible service interactions, backstage work and supporting systems. I included how work was assigned, how checklists reached the field, and how completed records returned for review.\n\nMapping the service made it possible to follow a problem across stages. For example, difficulty recording a comment during an inspection could also affect a supervisor’s ability to find and review that information later.\n\nThe team grouped findings into recurring themes and developed problem statements for the different business groups. The blueprint provided the process context for those findings."
       },
       {
-        "header": "Research",
-        "content": "We conducted 16 interviews across eight business groups. I participated in research planning, contributed to the moderation guide, attended every interview, supported parts of the facilitation, acted as note taker and organised the findings.\n\nThe study first explored a broad range of roles, processes and tools, then converged to identify:\n\n- Common pain points across groups\n- Requirements specific to specialised workflows\n- The strongest customer group for an initial solution\n- The business and technical information required before prototyping"
+        "header": "Challenges",
+        "content": "The same term, “**checklist**”, covered different workflows. Some teams needed centrally governed instructions and formal approvals. Others needed to adjust inspection routes or tasks to suit their site. A single standard process would overlook these differences.\n\nField conditions added further complexity. People worked with limited connectivity and sometimes returned to paper. I represented these alternative paths in the blueprint so the map reflected how work was actually completed.\n\nThese variations affected who could create or change a checklist, what approvals were required, and how inspection results needed to be stored."
       },
       {
-        "header": "My reasoning",
-        "content": "Separate journey maps would preserve detail but make comparison difficult. One generic process would be easier to understand but would erase role specific requirements.\n\nI therefore independently created a layered service blueprint combining:\n\n1. A generic end-to-end customer process\n2. A customer journey for each business group\n3. User roles, goals and behaviours\n4. Front-end product interactions\n5. Back-end software and system dependencies\n6. Handoffs between teams and systems\n7. Pain points positioned at the exact process stage where they occurred\n\nPlacing pain points inside the process made it possible to connect a visible user problem with its operational or technical cause. Additionally, I validated the system relationships with the Solution Architect to make sure the blueprint aligned with the overall technical architecture."
+        "header": "Solution",
+        "content": "I created a current-state service blueprint that connected the inspection journey with the work behind it. It showed the handovers between people, the tools involved, and where information became difficult to capture or access.\n\nThe mapping and research surfaced requirements for the digital checklist solution:\n\n- Make checklist updates easier while retaining the approvals each group needs.\n- Support field capture through clear instructions and reliable access to work information.\n- Preserve inspection findings so supervisors can trace issues and arrange follow-up work.\n- Make results accessible for reporting and improvements to future inspections.\n\nThe blueprint gave these requirements a place in the service, showing which activities and dependencies each improvement would affect."
       },
       {
-        "header": "Outcome",
-        "content": "The blueprint gave design, business and technology a shared view of the Digital Checklist ecosystem. It helped the team compare customer groups, distinguish common and specialised requirements, identify system dependencies and prioritise an initial direction.\n\nThe project subsequently progressed into design and development. A later stakeholder review grouped feedback into themes, prioritised issues and translated them into recommendations. I did not participate in that later phase, so it is presented as a project outcome rather than a result directly delivered by me."
+        "header": "Result & impact",
+        "content": "The discovery produced an end-to-end service map, a synthesis of recurring problems, and documented requirements across the business groups.\n\nMy blueprint made the dependencies behind a digital checklist visible. It showed how authoring decisions affected fieldwork, and how recording and returning information affected later review. This provided a basis for assessing solution options against the complete inspection process.\n\nThe work also documented where requirements differed between groups, including site customisation, approvals and access to historical results. These differences needed to be considered when defining the scope of a digital checklist solution."
       },
       {
-        "header": "Additional contribution - Design system documentation",
-        "content": "I also established the product's design system documentation format and independently authored the available component guidance, covering usage, hierarchy, variants, states, anatomy, dimensions, alignment, content, icons, accessibility, exceptions and product examples."
-      },
-      {
-        "header": "Reflection",
-        "content": "The blueprint was valuable because it did more than summarise interviews. It organised evidence so that different disciplines could reason about the same service. If I continued into implementation, I would link each prioritised pain point to a product requirement and define success measures before handover."
+        "header": "Next",
+        "content": "The proposed next step was to assess solution options with the product and technical teams, then select an initial workflow to prototype and test with users.\n\nTesting would need to cover the complete service: creating and updating a checklist, completing it in field conditions, and retrieving the results for follow-up. This would help establish whether a proposed solution addressed the problems identified during discovery."
       }
     ],
     "confidential": true

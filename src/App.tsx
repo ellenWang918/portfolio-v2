@@ -2,10 +2,12 @@ import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from 'r
 import { createPortal } from 'react-dom';
 
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react';
-import type { CSSProperties } from 'react';
-import { Eye, Heart, Paperclip, X, Stack, Sparkle, MapPin, Sun, Moon, EnvelopeSimple, LinkedinLogo, GithubLogo, Check, Copy, CaretLeft, CaretRight, CaretUp, ArrowRight, ArrowLeft, Pause, Play, ArrowCounterClockwise } from '@phosphor-icons/react';
+import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
+import { Eye, Heart, Paperclip, X, MapPin, Sun, Moon, EnvelopeSimple, LinkedinLogo, GithubLogo, CaretLeft, CaretRight, CaretUp, ArrowRight, ArrowLeft, Pause, Play, ArrowCounterClockwise } from '@phosphor-icons/react';
 import projects from './data/projects.json';
-import { CapsuleNav } from './CapsuleNav';
+import { ProjectKeywords } from './ProjectKeywords';
+import { SiteNav } from './SiteNav';
+import { HeroCollaborators } from './HeroCollaborators';
 import { ExpertiseTabs } from './ExpertiseTabs';
 import { ReadingProgress } from './ReadingProgress';
 import { usePersonaColumns } from './usePersonaColumns';
@@ -16,23 +18,28 @@ const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^
 type Theme = 'light' | 'dark';
 type ProjectId = (typeof projects)[number]['id'];
 const projectUrl = (id: ProjectId) => `${import.meta.env.BASE_URL}work/${id}`;
+const projectNavTitle = (project: (typeof projects)[number]) => project.id === 'feature-improvement-sps' ? 'Solver' : project.title;
 
 type InlineAccentProps = { tone: 'cyan' | 'lime' | 'yellow'; Icon: PhosphorIcon; className?: string };
-type ProjectArtworkProps = { index: number; className?: string };
 type ProjectCardProps = { index: number };
-type StorySection = { header: string; content: string; table?: { headers: string[]; rows: string[][] } };
+type StorySection = { header: string; content: string; table?: { headers: string[]; rows: string[][] }; afterTable?: string };
 
 const socials = [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/zi-wang-456923171/', Icon: LinkedinLogo },
   { label: 'GitHub', url: 'https://github.com/ellenWang918', Icon: GithubLogo },
   { label: 'Email', url: `mailto:${email}`, Icon: EnvelopeSimple },
 ];
-const outcomes = [
-  { value: '100%', label: 'design team adoption', short: 'One shared source of truth.', category: 'Design systems' },
-  { value: '4', label: 'usability sessions', short: 'A familiar pattern. A feasible MVP.', category: 'Product design' },
-  { value: '12', label: 'user stories prototyped', short: 'From complex requirements to a testable experience.', category: 'Discovery & prototyping' },
-  { value: '16', label: 'interviews across 8 groups', short: 'Connecting people, processes & systems.', category: 'Service design' },
-];
+const workPreviews: Partial<Record<ProjectId, { src: string; alt: string }>> = {
+  'rapid-discovery-ism': { src: '/assets/configuration-update-prototype-flow-v5-horizontal.png', alt: 'Heritage Schedule configuration update prototype flow' },
+  'business-process-improvement-plm': { src: '/assets/digital-checklist-original-blueprint-blurred-public.png', alt: 'Paperless Maintainer inspection service blueprint with sensitive details blurred' },
+};
+const coverSize = { width: 1672, height: 941 };
+const workKeywords: Record<ProjectId, string[]> = {
+  'design-system-palms': ['Design governance', 'Component consolidation', 'Design reviews', 'Design system'],
+  'feature-improvement-sps': ['Kanban workflow', 'MVP trade-offs', 'Usability testing', 'Web'],
+  'rapid-discovery-ism': ['Scheduling prototype', 'Configuration changes', 'Rapid design', 'Web'],
+  'business-process-improvement-plm': ['Service blueprint', 'Inspection handovers', 'Process mapping'],
+};
 function InlineAccent({ tone, Icon, className = '' }: InlineAccentProps) {
   return <span className={`inline-accent accent-${tone} ${className}`} aria-hidden="true"><Icon weight="bold" /></span>;
 }
@@ -103,109 +110,183 @@ function LeisureCollage() {
     </>}
   </dialog></>;
 }
-function ComplexityScribble() {
-  return <span className="inline-accent accent-cyan complexity-scribble" aria-hidden="true">
-    <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M15 38C7 28 22 12 40 11C60 8 69 22 60 34C52 46 22 48 14 36C6 25 31 13 48 17C66 20 62 38 44 42C26 48 13 37 19 26C25 15 49 13 58 24C68 36 41 45 23 38C9 32 33 19 47 22C63 25 47 41 29 38C14 35 35 17 53 23C70 29 42 42 27 32C17 26 47 18 56 29C65 41 28 42 23 31C18 20 51 19 54 31C57 44 20 43 19 31C18 21 45 17 59 23" />
-      <path d="M14 31C23 18 48 17 55 27C65 42 31 47 24 36C16 25 51 20 52 32C52 45 31 35 36 26C43 15 61 28 48 36C36 44 27 28 42 25C57 23 58 37 40 42C27 45 27 25 47 26C60 27 41 42 32 33C23 25 51 22 56 34" />
-      <path d="M49 35C59 42 56 49 45 52C36 55 32 48 42 44C53 40 57 53 46 60C38 65 34 58 42 55C52 50 54 63 45 68C39 71 35 66 41 64C50 61 46 73 40 77" />
-    </svg>
-  </span>;
-}
-function PalmsMotionCover({ className = '', controls = false }: { className?: string; controls?: boolean }) {
-  const [paused, setPaused] = useState(false);
-  return <div className={`palms-motion-cover ${paused ? 'is-paused' : ''} ${className}`}>
-    <img className="palms-motion-field" src={assetUrl('/assets/palms-blue-motion-field-v1.png')} alt="" aria-hidden="true" width={1672} height={941} />
-    <img className="palms-motion-field palms-motion-field-secondary" src={assetUrl('/assets/palms-blue-motion-field-v1.png')} alt="" aria-hidden="true" width={1672} height={941} />
-    <strong className="palms-motion-title">PALMS Design System</strong>
-    {controls && <button className="palms-motion-toggle" type="button" aria-label={paused ? 'Play cover animation' : 'Pause cover animation'} aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? <Play size={16} weight="fill" aria-hidden="true" /> : <Pause size={16} weight="fill" aria-hidden="true" />}</button>}
-  </div>;
-}
-function SolverCover({ className = '', loading = 'lazy' }: { className?: string; loading?: 'eager' | 'lazy' }) {
-  return <div className={`solver-preview ${className}`}>
-    <div className="solver-preview-screen solver-preview-back">
-      <img src={assetUrl('/assets/solver-kaizen-wireframe.png')} alt="Solver Kaizen improvement list with search, filters and status tracking" width={1586} height={992} loading={loading} />
-    </div>
-    <div className="solver-preview-screen solver-preview-front">
-      <img src={assetUrl('/assets/solver-action-board-preview.png')} alt="Solver Kanban action board with Created, Endorsed, In progress and Completed columns" width={1600} height={1000} loading={loading} />
-    </div>
-    <div className="preview-copy"><strong className="preview-title">Solver</strong><p>A clearer way to track Kaizen actions.</p></div>
-  </div>;
-}
-function HeritageCover({ className = '', loading = 'lazy', animated = true }: { className?: string; loading?: 'eager' | 'lazy'; animated?: boolean }) {
-  const coverRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
+const heroGreeting = 'Hi, I’m Ellen Wang.';
+const heroTitle = 'I design products that';
+const heroPhrases = ['untangle chaos', 'feel natural', 'ship fast', 'put people first'];
+const heroPhraseEmojis = ['🧩', '🌿', '🚀', '🤝'];
+const heroStudies = [
+  { position: 'system', src: '/assets/palms-button-states-cover.png' },
+  { position: 'schedule', src: '/assets/heritage-schedule-cover-v1.png' },
+  { position: 'service', src: '/assets/paperless-maintainer-sage-cover.png' },
+  { position: 'board', src: '/assets/solver-kanban-cover.png' },
+];
+
+function HomeHero() {
+  const [phraseTurn, setPhraseTurn] = useState(0);
+  const phraseFrame = useRef<HTMLSpanElement>(null);
+  const appaVideo = useRef<HTMLVideoElement>(null);
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const phraseIndex = reducedMotion ? 0 : phraseTurn % heroPhrases.length;
+  const previousPhraseIndex = reducedMotion || phraseTurn === 0 ? -1 : (phraseTurn - 1) % heroPhrases.length;
+
   useEffect(() => {
-    const card = coverRef.current?.closest<HTMLElement>('.project-card, .reel-card');
-    const video = videoRef.current;
-    if (!card || !video) return;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const stop = () => {
+    const video = appaVideo.current;
+    if (!video) return;
+    video.defaultPlaybackRate = 0.2;
+    video.playbackRate = 0.2;
+    if (reducedMotion) {
       video.pause();
       video.currentTime = 0;
-      setPlaying(false);
+    } else {
+      void video.play().catch(() => {});
+    }
+  }, [reducedMotion]);
+
+  useLayoutEffect(() => {
+    const frame = phraseFrame.current;
+    const face = frame?.children[phraseIndex];
+    if (!frame || !(face instanceof HTMLElement)) return;
+
+    const updateWidth = () => frame.style.setProperty('--phrase-width', `${face.offsetWidth}px`);
+    updateWidth();
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(face);
+    return () => observer.disconnect();
+  }, [phraseIndex]);
+
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = (event: MediaQueryListEvent) => {
+      setReducedMotion(event.matches);
+      if (event.matches) setPhraseTurn(0);
     };
-    const play = () => {
-      if (reducedMotion.matches) return;
-      video.currentTime = 0;
-      setPlaying(true);
-      void video.play().catch(() => setPlaying(false));
-    };
-    const enter = (event: PointerEvent) => {
-      if (event.pointerType !== 'touch' && finePointer.matches) play();
-    };
-    const leave = () => { if (!card.matches(':focus-visible')) stop(); };
-    const focus = () => { if (card.matches(':focus-visible')) play(); };
-    const blur = () => { if (!card.matches(':hover') || !finePointer.matches) stop(); };
-    card.addEventListener('pointerenter', enter);
-    card.addEventListener('pointerleave', leave);
-    card.addEventListener('focusin', focus);
-    card.addEventListener('focusout', blur);
-    reducedMotion.addEventListener('change', stop);
-    return () => {
-      video.pause();
-      card.removeEventListener('pointerenter', enter);
-      card.removeEventListener('pointerleave', leave);
-      card.removeEventListener('focusin', focus);
-      card.removeEventListener('focusout', blur);
-      reducedMotion.removeEventListener('change', stop);
-    };
-  }, [animated]);
-  return <div ref={coverRef} className={`heritage-preview ${className}`}>
+    preference.addEventListener('change', update);
+    return () => preference.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const timer = window.setInterval(() => setPhraseTurn(current => current + 1), 3200);
+    return () => window.clearInterval(timer);
+  }, [reducedMotion]);
+
+  const moveStudies = (event: ReactPointerEvent<HTMLElement>) => {
+    if (reducedMotion || event.pointerType !== 'mouse') return;
+    if (event.target instanceof Element && event.target.closest('.hero-study, .appa-preview')) return;
+    const { currentTarget, clientX, clientY } = event;
+    const { left, top, width, height } = currentTarget.getBoundingClientRect();
+    currentTarget.style.setProperty('--hero-pointer-x', String((clientX - left) / width - .5));
+    currentTarget.style.setProperty('--hero-pointer-y', String((clientY - top) / height - .5));
+  };
+
+  const resetStudies = ({ currentTarget }: ReactPointerEvent<HTMLElement>) => {
+    currentTarget.style.removeProperty('--hero-pointer-x');
+    currentTarget.style.removeProperty('--hero-pointer-y');
+  };
+
+  return <section className="hero" id="home" aria-labelledby="hero-title" onPointerMove={moveStudies} onPointerLeave={resetStudies}>
+    <HeroCollaborators reducedMotion={reducedMotion} />
+    <div className="container hero-layout">
+      <div className="hero-artwork" aria-hidden="true">
+        {heroStudies.map(({ position, src }) => <div key={position} className={`hero-study hero-study-${position}`}>
+          <div className="hero-study-card">
+            <img src={assetUrl(src)} alt="" decoding="async" {...coverSize} />
+          </div>
+        </div>)}
+        <video ref={appaVideo} className="appa-preview" autoPlay={!reducedMotion} muted loop playsInline preload="auto">
+          <source src={assetUrl('/assets/appa_motion.mp4')} type="video/mp4" />
+          <a href={assetUrl('/assets/appa_motion.mp4')}>Watch the appa motion preview</a>
+        </video>
+      </div>
+      <div className="hero-introduction">
+        <h1 id="hero-title" aria-label={`${heroGreeting} ${heroTitle} ${heroPhrases.slice(0, -1).join(', ')} and ${heroPhrases.at(-1)}.`}>
+          <span className="hero-greeting">{heroGreeting}</span>
+          {heroTitle}
+          <span className="hero-role-line" aria-hidden="true">
+            <span ref={phraseFrame} className={previousPhraseIndex < 0 ? 'hero-roles' : 'hero-roles is-flipping'}>
+              {heroPhrases.map((phrase, index) => {
+                const faceClass = index === phraseIndex ? 'is-current' : index === previousPhraseIndex ? 'is-outgoing' : undefined;
+                return <span className={faceClass} key={phrase}><span className="hero-phrase-emoji"><span>{heroPhraseEmojis[index]}</span></span>{phrase}</span>;
+              })}
+            </span>
+          </span>
+        </h1>
+        <p className="hero-copy">AI makes design easy but good design takes judgement: why the problem matters, what’s worth building, and how to make it work for people.</p>
+      </div>
+    </div>
+  </section>;
+}
+function HeritageCover() {
+  return <div className="heritage-preview case-editorial">
     <div className="heritage-cover-art" aria-hidden="true">
-      <img className="heritage-diamonds" src={assetUrl('/assets/heritage-schedule-diamonds-v2.png')} alt="" width={1672} height={941} loading={loading} />
-      {animated && <video ref={videoRef} className={`heritage-trail-video ${playing ? 'is-playing' : ''}`} src={assetUrl('/assets/heritage-diamond-breathing-v4.mp4')} muted loop playsInline preload="none" tabIndex={-1} />}
+      <img className="heritage-diamonds" src={assetUrl('/assets/heritage-schedule-diamonds-v2.png')} alt="" width={1672} height={941} />
     </div>
     <strong className="heritage-cover-title">Heritage Schedule</strong>
   </div>;
 }
-function ProjectArtwork({ index, className = '' }: ProjectArtworkProps) {
-  if (projects[index].id === 'design-system-palms') return <PalmsMotionCover className={`artwork artwork-${index} ${className}`} />;
-  if (projects[index].id === 'feature-improvement-sps') return <SolverCover className={`artwork artwork-${index} ${className}`} />;
-  if (projects[index].id === 'rapid-discovery-ism') return <HeritageCover className={`artwork artwork-${index} ${className}`} />;
-  return <div className={`artwork artwork-${index} ${className}`}>
-    <span className="artwork-label" aria-hidden="true">{outcomes[index].category}</span>
-    <img className="editorial-art" src={assetUrl(projects[index].hero.src)} alt={projects[index].hero.alt} loading="lazy" />
-    <span className="artwork-index" aria-hidden="true">0{index + 1}</span>
+function PaperlessCover({ project, className, loading = 'lazy' }: {
+  project: (typeof projects)[number];
+  className: string;
+  loading?: 'eager' | 'lazy';
+}) {
+  return <div className={`paperless-cover ${className}`}>
+    <div className="paperless-cover-frame">
+      <div className="paperless-cover-art">
+        <img src={assetUrl(project.hero.src)} alt={project.hero.alt} width={1672} height={941} loading={loading} />
+      </div>
+      <strong className="paperless-cover-title" aria-hidden="true">Paperless<br />Maintainer</strong>
+    </div>
   </div>;
 }
 function ProjectCard({ index }: ProjectCardProps) {
   const project = projects[index];
-  return <a className={`project-card ${index === 4 ? 'project-card-wide' : ''}`} href={projectUrl(project.id)} aria-label={`Read ${project.title}`}>
-    <div className="project-visual"><ProjectArtwork index={index} /></div>
+  const preview = workPreviews[project.id];
+  const artwork = preview ?? project.hero;
+  const year = project.metadata.find(item => item.label === 'Year')?.value;
+  return <article className="project-card" data-project={project.id}>
     <div className="project-description">
-      <div className="project-meta"><span>RIO TINTO</span><span>{project.metadata[2].value}</span></div>
-      <div className="project-tags">{project.tags.slice(0, 2).map(tag => <span className="badge" key={tag}>{tag}</span>)}</div>
+      <div className="project-meta">RIO TINTO</div>
       <h3>{project.title}</h3>
       <p>{project.summary}</p>
-      <span className="read-case"><span className="text-button-label">Read the case study</span><ArrowRight size={16} aria-hidden="true" /></span>
+      <div className="project-meta">{year}</div>
+      <a className="read-case" href={projectUrl(project.id)} aria-label={`Read ${project.title}`}>
+        <span className="text-button-label">Read the case study</span><ArrowRight size={16} aria-hidden="true" />
+      </a>
     </div>
-  </a>;
+    <ProjectKeywords tags={workKeywords[project.id]} />
+    <div className={`project-visual ${preview ? `project-visual-${index}` : 'project-visual-full'}`}>
+      <img src={assetUrl(artwork.src)} alt={artwork.alt} loading="lazy" {...(!preview && coverSize)} />
+    </div>
+  </article>;
 }
-// Source content uses paragraphs, emphasis and lists. Render text without executable HTML.
-function CharterDefinition() {
+
+function HowIWork() {
+  return <section className="how-i-work" id="how-i-work" aria-labelledby="how-i-work-title">
+    <div className="container how-i-work-inner">
+    <h2 id="how-i-work-title">How I work</h2>
+    <ul className="work-principles" role="list">
+      <li>
+        <h3>Follow the work</h3>
+        <p>I start with how people get the job done today. The spreadsheet they keep open, the shortcut they rely on and the handover that slows them down show me where design can help.</p>
+      </li>
+      <li>
+        <h3>Get clear together</h3>
+        <p>I bring user needs, business goals and engineering constraints into the same conversation so we can agree on what to solve and why it matters.</p>
+      </li>
+      <li>
+        <h3>Make the first version count</h3>
+        <p>On Solver, the board was the part we needed to test first. I worked with engineers to defer drag and drop so we could learn whether the core workflow made sense.</p>
+      </li>
+      <li>
+        <h3>Build to learn</h3>
+        <p>I use AI and code to try ideas while they’re still easy to change. When I built appa, that meant trying different ways to help someone turn a vague goal into a first step.</p>
+      </li>
+    </ul>
+    </div>
+  </section>;
+}
+
+function StoryDefinition({ term, children }: { term: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState({ left: 16, top: 16 });
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -257,8 +338,14 @@ function CharterDefinition() {
       document.removeEventListener('keydown', dismissOnEscape);
     };
   }, [open]);
-  return <><button ref={triggerRef} type="button" className="charter-definition-trigger" aria-describedby={open ? tooltipId : undefined} onMouseEnter={show} onMouseLeave={scheduleClose} onFocus={show} onBlur={() => setOpen(false)} onClick={show}>digital charter</button>
-    {open && createPortal(<div ref={cardRef} id={tooltipId} role="tooltip" className="charter-definition-card" style={position} onMouseEnter={cancelClose} onMouseLeave={scheduleClose}>
+  return <><button ref={triggerRef} type="button" className="story-definition-trigger" aria-describedby={open ? tooltipId : undefined} onMouseEnter={show} onMouseLeave={scheduleClose} onFocus={show} onBlur={() => setOpen(false)} onClick={show}>{term}</button>
+    {open && createPortal(<div ref={cardRef} id={tooltipId} role="tooltip" className="story-definition-card" style={position} onMouseEnter={cancelClose} onMouseLeave={scheduleClose}>
+      {children}
+    </div>, document.body)}
+  </>;
+}
+const storyDefinitions = new Map<string, ReactNode>([
+  ['digital charter', <>
       <p>A <strong>charter</strong> is the plan that defines a Kaizen before the improvement event begins. It helps the team and sponsor agree on:</p>
       <ul>
         <li><strong>Problem:</strong> What needs to improve, and why?</li>
@@ -267,11 +354,26 @@ function CharterDefinition() {
         <li><strong>People:</strong> Who sponsors, leads, facilitates, and participates?</li>
         <li><strong>Timeline and resources:</strong> When will it happen, and what support is needed?</li>
       </ul>
-    </div>, document.body)}
-  </>;
-}
+  </>],
+  ['checklist', <>
+      <p>An <strong>inspection checklist</strong> used by maintainers or operators to check equipment and record its condition. It can include instructions, measurements, comments and photos.</p>
+      <p>For example:</p>
+      <ul>
+        <li>Check whether a component is damaged.</li>
+        <li>Record a temperature reading.</li>
+        <li>Mark an item as “OK” or “Needs attention”.</li>
+        <li>Add a photo of a defect.</li>
+      </ul>
+  </>],
+]);
+// Render story emphasis and definitions without executable HTML.
 function InlineText({ text }: { text: string }) {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((piece, i) => piece === '**digital charter**' ? <CharterDefinition key={i} /> : piece.startsWith('**') ? <strong key={i}>{piece.slice(2, -2)}</strong> : piece);
+  return text.split(/(\*\*[^*]+\*\*)/g).map((piece, i) => {
+    if (i % 2 === 0) return piece;
+    const term = piece.slice(2, -2);
+    const definition = storyDefinitions.get(term);
+    return definition ? <StoryDefinition key={i} term={term}>{definition}</StoryDefinition> : <strong key={i}>{term}</strong>;
+  });
 }
 function ApproachCards({ content, results }: { content: string; results: string[] }) {
   const [active, setActive] = useState(0);
@@ -388,11 +490,13 @@ function SolverApproach({ content }: { content: string }) {
   })}</ol><div className="approach-layout"><div className="approach-narrative"><StoryContent content={introduction} /></div><img className="story-image solver-research-plan" src={assetUrl('/assets/solver-kaizen-research-plan.png')} alt="Kaizen concept research plan showing objectives, methodology, participants and questions across preparation, event and follow up phases, with sensitive details blurred." width={1727} height={911} loading="lazy" /></div></div>;
 }
 function StoryTable({ headers, rows, label }: { headers: string[]; rows: string[][]; label: string }) {
-  return <div className="story-table-scroll" role="region" aria-label={`${label} table, scroll horizontally to view all columns`} tabIndex={0}>
-    <table className="story-table" aria-label={label}>
+  const scrollable = headers.length > 2;
+  const scrollRegion = scrollable ? { role: 'region', 'aria-label': `${label} table, scroll horizontally to view all columns`, tabIndex: 0 } : {};
+  return <div className="story-table-scroll" {...scrollRegion}>
+    <table className={scrollable ? 'story-table' : 'story-table story-table-compact'} aria-label={label}>
       <thead><tr>{headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead>
-      <tbody>{rows.map(([goal, ...cells]) => <tr key={goal}>
-        <th scope="row"><InlineText text={goal} /></th>
+      <tbody>{rows.map(([rowHeading, ...cells]) => <tr key={rowHeading}>
+        <th scope="row"><InlineText text={rowHeading} /></th>
         {cells.map((cell, index) => <td key={index}><InlineText text={cell} /></td>)}
       </tr>)}</tbody>
     </table>
@@ -414,6 +518,8 @@ function CaseStudy({ id }: { id: ProjectId }) {
   const defineLayoutRef = usePersonaColumns(id === 'rapid-discovery-ism');
   const index = projects.findIndex(p => p.id === id), project = projects[index];
   const previousProject = projects[index - 1], nextProject = projects[index + 1];
+  const isPaperlessMaintainer = id === 'business-process-improvement-plm';
+  const blueprintUrl = assetUrl('/assets/digital-checklist-original-blueprint-blurred-public.png');
   const sections: StorySection[] = project.story.filter(section => section.content || section.header === 'Solution' || (id === 'rapid-discovery-ism' && ['Research', 'Define', 'Design'].includes(section.header)));
   return <main id="main" className="case-page">
     <ReadingProgress key={id} articleRef={articleRef} />
@@ -421,22 +527,28 @@ function CaseStudy({ id }: { id: ProjectId }) {
     <div className="case-toolbar"><span className="mono">ELLEN WANG / SELECTED WORK / 0{index + 1}</span><a className="text-button case-back" href={`${import.meta.env.BASE_URL}#home`}><ArrowLeft size={16} aria-hidden="true" /><span className="text-button-label">Back to Home</span></a></div>
     <div className="case-body">
       <details className="case-project-picker" key={id}>
-        <summary>Projects <span>{project.id === 'feature-improvement-sps' ? 'Solver' : project.folderTitle}</span></summary>
+        <summary>Projects <span>{projectNavTitle(project)}</span></summary>
         <nav aria-label="Case studies">
-          {projects.map((p, i) => <a href={projectUrl(p.id)} aria-current={p.id === id ? 'page' : undefined} key={p.id}><span className="mono">0{i + 1}</span>{p.id === 'design-system-palms' ? 'PALMS Design System' : p.id === 'feature-improvement-sps' ? 'Solver' : p.folderTitle}</a>)}
+          {projects.map((p, i) => <a href={projectUrl(p.id)} aria-current={p.id === id ? 'page' : undefined} key={p.id}><span className="mono">0{i + 1}</span>{projectNavTitle(p)}</a>)}
         </nav>
       </details>
       <aside className="case-sidebar" aria-label="Case studies">
         <div className="case-sidebar-content">
           <div className="case-project-list">
             <p className="mono">CASE STUDIES</p>
-            {projects.map((p, i) => <a className={p.id === id ? 'selected' : ''} href={projectUrl(p.id)} aria-current={p.id === id ? 'page' : undefined} key={p.id}><span className="mono">0{i + 1}</span>{p.id === 'design-system-palms' ? 'PALMS Design System' : p.id === 'feature-improvement-sps' ? 'Solver' : p.folderTitle}</a>)}
+            {projects.map((p, i) => <a className={p.id === id ? 'selected' : ''} href={projectUrl(p.id)} aria-current={p.id === id ? 'page' : undefined} key={p.id}><span className="mono">0{i + 1}</span>{projectNavTitle(p)}</a>)}
           </div>
         </div>
       </aside>
       <article id="case-article" className="case-content" ref={articleRef}>
-        {id === 'design-system-palms' ? <PalmsMotionCover className="case-editorial" controls /> : id === 'feature-improvement-sps' ? <SolverCover className="case-editorial" loading="eager" /> : id === 'rapid-discovery-ism' ? <HeritageCover className="case-editorial" loading="eager" animated={false} /> : <img className="case-editorial" src={assetUrl(project.hero.src)} alt={project.hero.alt} />}
-        <div className="case-copy"><div className="project-tags">{project.tags.map(tag => <span className="badge" key={tag}>{tag}</span>)}</div><h1 id="case-title">{project.title}</h1><p className="case-summary">{project.caseIntro ?? project.summary}</p><dl className="case-metadata">{project.metadata.map(m => <div key={m.label}><dt className="mono">{m.label}</dt><dd>{m.value}</dd></div>)}</dl>
+        <header className="case-intro">
+          <div className="project-tags">{project.tags.map(tag => <span className="badge" key={tag}>{tag}</span>)}</div>
+          <h1 id="case-title">{project.title}</h1>
+          <p className="case-summary">{project.caseIntro ?? project.summary}</p>
+          <dl className="case-metadata">{project.metadata.map(m => <div key={m.label}><dt className="mono">{m.label}</dt><dd>{m.value}</dd></div>)}</dl>
+        </header>
+        {id === 'rapid-discovery-ism' ? <HeritageCover /> : isPaperlessMaintainer ? <PaperlessCover project={project} className="case-editorial" loading="eager" /> : <img className="case-editorial" src={assetUrl(project.hero.src)} alt={project.hero.alt} {...coverSize} />}
+        <div className="case-copy">
     {sections.map((section, i) => <section className={`story-section ${id === 'design-system-palms' && section.header === 'Background' ? 'palms-background' : id === 'design-system-palms' && section.header === 'My approach' ? 'palms-approach' : ''}`} id={`case-section-${i}`} key={section.header}>
       <div className="story-heading"><span className="mono">0{i + 1}</span><h2>{section.header}</h2></div>
       {id === 'design-system-palms' && section.header === 'Background' ? <><StoryContent content={section.content.split('\n\n').slice(0, 2).join('\n\n')} showPalmsComparison /><div className="palms-background-insight"><div><StoryContent content={section.content.split('\n\n').slice(2).join('\n\n')} /></div><img src={assetUrl('/assets/palms-team-feedback.png')} alt="Quotes from the team about finding designs, component flexibility and design consistency." loading="lazy" /></div></>
@@ -445,16 +557,18 @@ function CaseStudy({ id }: { id: ProjectId }) {
         : id === 'feature-improvement-sps' && section.header === 'Approach' ? <SolverApproach content={section.content} />
         : id === 'feature-improvement-sps' && section.header === 'Solution' ? <><StoryContent content={section.content} /><img className="story-image solver-solution-workflow" src={assetUrl('/assets/solver-kaizen-solution-workflow.png')} alt="Five stages of the Kaizen workflow: prepare charter, sponsor approval, run event, follow up actions, and complete and share." width={2055} height={765} loading="lazy" /></>
         : id === 'feature-improvement-sps' && section.header === 'My contribution' ? <><StoryContent content={section.content} /><StoryVideo src="/assets/kaizen-task-click-demo-v1.mp4" label="Kaizen task interaction demo" /></>
-        : id === 'business-process-improvement-plm' && section.header === 'What we accomplished' ? <><StoryContent content={section.content} /><a className="story-image-link" href={assetUrl('/assets/digital-checklist-original-blueprint-blurred-public.png')} target="_blank" rel="noreferrer" aria-label="View full-size Digital Checklist service blueprint"><img className="story-image" src={assetUrl('/assets/digital-checklist-original-blueprint-blurred-public.png')} alt="Digital Checklist service blueprint mapping inspection activities, customer journeys, people, systems and supporting processes. Details are blurred for public viewing." width={1530} height={1028} loading="lazy" /></a></>
         : id === 'rapid-discovery-ism' && section.header === 'Executive summary' ? <><StoryContent content={section.content} /><StoryVideo src="/assets/heritage-schedule-flow-v2.mp4" label="Heritage Schedule: log in, open Annual baseline and explore the Gantt chart and configuration" /></>
         : id === 'rapid-discovery-ism' && section.header === 'Research' ? <><StoryContent content={section.content} /><figure className="ism-research-figure"><img className="story-image ism-research-canvas" src={assetUrl('/assets/ism-alignment-canvas-v2.png')} alt="Eight-section alignment canvas covering the problem, customer, current state, vision, priorities, deliverables, risks and next steps. Sticky-note answers and embedded images are blurred." width={1953} height={805} loading="lazy" /><figcaption>Product Alignment Canvas</figcaption></figure></>
         : id === 'rapid-discovery-ism' && section.header === 'Define' ? <div className="ism-define-layout" ref={defineLayoutRef}><div className="ism-define-copy"><StoryContent content={section.content} /></div><figure className="ism-persona-figure"><a href={assetUrl('/assets/planner_persona.png')} target="_blank" rel="noreferrer" aria-label="View full-size Heritage Planner persona"><img className="story-image ism-persona-image" src={assetUrl('/assets/planner_persona.png')} alt="Illustrative Heritage Planner persona wearing a safety helmet. Goals focus on keeping activities on track, coordinating changes and identifying at-risk work. Needs include current work requests, reliable schedules and clear handovers; pains include slow macros, manual rescheduling and fragmented data." width={752} height={1084} loading="lazy" /></a><figcaption>Heritage Planner persona</figcaption></figure></div>
         : id === 'rapid-discovery-ism' && section.header === 'Design' ? <><StoryContent content={section.content} /><a className="ism-prototype-link" href={assetUrl('/assets/configuration-update-prototype-flow-v5-horizontal.png')} target="_blank" rel="noreferrer" aria-label="View full-size configuration update prototype flow"><img className="story-image ism-prototype-flow" src={assetUrl('/assets/configuration-update-prototype-flow-v5-horizontal.png')} alt="Configuration update prototype flow: find the configuration, edit configuration, review changes and configuration updated, with supporting paths for invalid or missing fields and cancelling unsaved changes. Illustrative interaction with fictional content." width={2172} height={724} loading="lazy" /></a></>
         : <StoryContent content={section.content} />}
-      {section.table && <StoryTable headers={section.table.headers} rows={section.table.rows} label={section.header} />}
+      {section.table && <><StoryTable headers={section.table.headers} rows={section.table.rows} label={section.header} />{section.afterTable && <StoryContent content={section.afterTable} />}</>}
+      {isPaperlessMaintainer && section.header === 'Solution' && <a className="story-image-link" href={blueprintUrl} target="_blank" rel="noreferrer" aria-label="View full-size Digital Checklist service blueprint">
+        <img className="story-image" src={blueprintUrl} alt="Digital Checklist service blueprint mapping inspection activities, customer journeys, people, systems and supporting processes. Details are blurred for public viewing." width={1530} height={1028} loading="lazy" />
+      </a>}
       {index === 0 && section.header === 'Outcome' && <div className="case-gallery"><figure><img src={assetUrl('/assets/Group%2014.svg')} alt="Illustrative design system foundations" loading="lazy" /><figcaption>Design system foundations</figcaption></figure></div>}
     </section>)}
-    <p className="confidential-note">Some details and original project visuals are confidential. The images shown are illustrative mock-ups created for public viewing and do not represent the actual work. You’re welcome to <a href={`mailto:${email}`}>email me</a> for a chat.</p>
+    <p className="confidential-note">{isPaperlessMaintainer ? 'Some project details are confidential. The original service blueprint is shown with sensitive details blurred.' : 'Some details and original project visuals are confidential. The images shown are illustrative mock-ups created for public viewing and do not represent the actual work.'} You’re welcome to <a href={`mailto:${email}`}>email me</a> for a chat.</p>
     <nav className="case-footer" aria-label="Case study navigation">
       <a className="button button-outline" href={previousProject ? projectUrl(previousProject.id) : `${import.meta.env.BASE_URL}#home`}>{previousProject && <CaretLeft size={16} aria-hidden="true" />}<span>{previousProject ? 'Previous case study' : 'Back to home'}</span></a>
       <a className="button" href={nextProject ? projectUrl(nextProject.id) : `${import.meta.env.BASE_URL}#home`}><span>{nextProject ? 'Next case study' : 'Back to home'}</span>{nextProject && <CaretRight size={16} aria-hidden="true" />}</a>
@@ -467,14 +581,13 @@ function CaseStudy({ id }: { id: ProjectId }) {
   </main>;
 }
 export function App() {
-  const [activeSection, setActiveSection] = useState('home'), [activeTab, setActiveTab] = useState(0), [copied, setCopied] = useState(false);
+  const [activeSection, setActiveSection] = useState('home'), [activeTab, setActiveTab] = useState(0);
   const [theme, setTheme] = useState<Theme>(() => { try { return localStorage.getItem('ellen-theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; } });
   const casePrefix = `${import.meta.env.BASE_URL}work/`;
   const requestedProject = window.location.pathname.startsWith(casePrefix)
     ? window.location.pathname.slice(casePrefix.length).replace(/\/$/, '')
     : new URLSearchParams(window.location.search).get('project');
   const projectId = projects.find(project => project.id === requestedProject)?.id ?? null;
-  const copyTimeout = useRef<number | undefined>(undefined);
   useEffect(() => { document.documentElement.dataset.theme = theme; try { localStorage.setItem('ellen-theme', theme); } catch { /* Preference storage is optional. */ } }, [theme]);
   useEffect(() => { const project = projects.find(p => p.id === projectId); document.title = project ? `${project.folderTitle} — Ellen Wang` : 'Ellen Wang — Product Designer'; }, [projectId]);
   useEffect(() => {
@@ -501,22 +614,32 @@ export function App() {
     window.addEventListener('resize', onScroll);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
   }, []);
-  useEffect(() => () => clearTimeout(copyTimeout.current), []);
-  async function copyEmail() { try { await navigator.clipboard.writeText(email); setCopied(true); clearTimeout(copyTimeout.current); copyTimeout.current = window.setTimeout(() => setCopied(false), 2500); } catch { window.location.href = `mailto:${email}`; } }
   const aboutTabs = [{ name: 'Professional' }, { name: 'Leisure' }];
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
-    <header className="site-header"><a className="brand" href={`${import.meta.env.BASE_URL}#home`} aria-label="Ellen Wang, home"><img src={assetUrl('/assets/logo_in_circle.svg')} alt="" width="32" height="32" /><span>Ellen Wang<span className="brand-period">.</span></span></a><div className="header-right"><span className="availability"><span className="availability-dot" aria-hidden="true" />Available for work</span><button className="icon-button theme-toggle" aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>{theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}</button></div></header>
+    <header className={`site-header${projectId ? ' is-case-header' : ''}`}>
+      <div className="container site-header-inner">
+        <a className="brand" href={`${import.meta.env.BASE_URL}#home`} aria-label="Ellen Wang, home"><img src={assetUrl('/assets/logo_in_circle.svg')} alt="" width="32" height="32" /><span>Ellen Wang.</span></a>
+        <div className="header-right">
+          <span className="availability"><span className="availability-dot" aria-hidden="true" />Available for work</span>
+          <button className="icon-button theme-toggle" aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>{theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}</button>
+        </div>
+      </div>
+    </header>
     {projectId ? <CaseStudy id={projectId} /> : <>
-    <CapsuleNav activeSection={activeSection} />
+    <SiteNav activeSection={activeSection} />
     <main id="main">
-      <section className="hero" id="home" aria-labelledby="hero-title"><div className="container"><p className="eyebrow"><span className="intro-wave" aria-hidden="true">👋</span> HI, I’M ELLEN WANG</p><h1 id="hero-title" aria-label="I turn ambiguity into clarity."><span className="hero-line hero-line-ambiguity">I turn <ComplexityScribble /> <span className="hero-ambiguity">ambiguity</span></span>{' '}<span className="hero-line hero-line-clarity">into <InlineAccent tone="lime" Icon={Stack} className="hero-layers-accent" /> clarity<span className="hero-dot">.</span> <InlineAccent tone="yellow" Icon={Sparkle} className="sparkle-accent" /></span></h1><div className="hero-bottom"><p>Product designer with a technical background.<br />Making complex digital products feel human.</p><div className="hero-actions"><a className="button" href="#contact">Get in touch</a><a className="button button-white" href="#work">Explore my work</a></div></div></div></section>
-      <section className="project-reel" aria-label="Project preview gallery"><div className="reel-track">{[0, 1].map(group => <div className="reel-group" key={group} aria-hidden={group === 1 ? 'true' : undefined}>{projects.map((p, index) => <a className="reel-card" key={p.id} tabIndex={group === 1 ? -1 : 0} href={projectUrl(p.id)} aria-label={`Preview ${p.title}`}><ProjectArtwork index={index} /><span className="reel-caption">{p.folderTitle}</span></a>)}</div>)}</div></section>
-      <section className="expertise-section container" id="about" aria-labelledby="expertise-title"><div className="expertise-card"><div className="expertise-top"><div><h2 id="expertise-title">About Ellen {activeTab === 1 ? <span className="inline-accent leisure-accent" aria-hidden="true"><Heart weight="bold" /></span> : <InlineAccent tone="cyan" Icon={Eye} />}</h2></div><ExpertiseTabs items={aboutTabs} activeTab={activeTab} onChange={setActiveTab} /></div><div id="expertise-panel" className="expertise-panel about-me-panel" role="tabpanel" aria-labelledby={`expertise-tab-${activeTab}`} tabIndex={0}>{activeTab === 0 ? <div className="about-me-content"><div className="about-layout"><div className="about-title"><h2 id="about-title">Curious by nature.<br />Practical by design.</h2><div className="about-signature"><img src={assetUrl('/assets/logo_in_circle.svg')} alt="" width="64" height="64" /><span>Ellen Wang<br /><span className="muted">Product designer | Design engineer | Specialty in Design system | Engineer background</span></span></div></div><div className="about-copy"><p className="about-lead">I’m a product designer with a technical background, specialising in complex digital products.</p><p>I work across research, product strategy, interaction design and design systems to turn complex workflows into scalable experiences that users and engineering teams can understand.</p><p className="about-location"><MapPin size={20} /> Based on the Gold Coast, Australia.</p><div className="about-links">{socials.slice(0, 2).map(({ label, url, Icon }) => <a key={label} href={url} target="_blank" rel="noreferrer"><Icon size={20} />{label}</a>)}</div></div></div><div className="principle-row"><span>People first.</span><span>Clarity always.</span><span>Built together.</span></div></div> : <div className="about-me-content"><div className="about-layout leisure-layout"><div className="leisure-content"><div className="about-title"><h2 className="about-lead">Love nature.<br />Love connection.</h2></div><div className="about-copy leisure-copy"><p>Outside of designing, I love travelling, taking photos and playing mahjong. <span className="leisure-sticker leisure-sticker-mahjong" aria-hidden="true"><img src={assetUrl('/assets/leisure/mahjong-emoji.svg')} alt="" width="20" height="20" /></span></p><p>I love all kinds of animals, especially cats. <span className="leisure-sticker leisure-sticker-cat" aria-hidden="true">🐱</span> I currently volunteer at <a href="https://friendsofthepound.com/" target="_blank" rel="noreferrer">Friends of the Pound</a>, caring for the little ones and helping them find their forever homes.</p><p>I also love meeting people and building connections whenever I can. Some of my former colleagues have become friends, and we catch up regularly over coffee. <span className="leisure-sticker leisure-sticker-coffee" aria-hidden="true"><img src={assetUrl('/assets/leisure/coffee-emoji.svg')} alt="" width="20" height="20" /></span></p></div></div><LeisureCollage /></div></div>}</div></div></section>
-      <section className="work-section" id="work" aria-labelledby="work-title"><div className="container"><div className="section-heading"><div><h2 id="work-title">Selected work</h2></div></div><div className="work-grid">{projects.map((p, index) => <ProjectCard key={p.id} index={index} />)}</div></div></section>
-      <section className="contact-section container" id="contact" aria-labelledby="contact-title"><div className="contact-card"><h2 id="contact-title">Get in touch! <InlineAccent tone="yellow" Icon={Sparkle} /></h2><div className="contact-bottom"><p>Open to work now. Reach out if you wanna be friends or colleagues!</p><a href={`mailto:${email}`} className="button button-white">Let’s talk <EnvelopeSimple size={18} /></a></div><div className="email-row"><a href={`mailto:${email}`}>{email}</a><button className="copy-button" aria-label={copied ? 'Email address copied' : 'Copy email address'} onClick={copyEmail}>{copied ? <Check size={18} /> : <Copy size={18} />}<span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span></button></div></div></section>
+      <HomeHero />
+      <section className="work-section" id="work" aria-labelledby="work-title">
+        <div className="container">
+          <h2 className="work-title" id="work-title">Selected work</h2>
+          <div className="work-grid">{projects.map((p, index) => <ProjectCard key={p.id} index={index} />)}</div>
+        </div>
+      </section>
+      <HowIWork />
+      <section className="expertise-section container" id="about" aria-labelledby="expertise-title"><div className="expertise-card"><div className="expertise-top"><div><h2 id="expertise-title">About Ellen {activeTab === 1 ? <span className="inline-accent leisure-accent" aria-hidden="true"><Heart weight="bold" /></span> : <InlineAccent tone="cyan" Icon={Eye} />}</h2></div><ExpertiseTabs items={aboutTabs} activeTab={activeTab} onChange={setActiveTab} /></div><div id="expertise-panel" className="expertise-panel about-me-panel" role="tabpanel" aria-labelledby={`expertise-tab-${activeTab}`} tabIndex={0}>{activeTab === 0 ? <div className="about-me-content"><div className="about-layout"><div className="about-title"><h2 id="about-title">Curious by nature.<br />Practical by design.</h2><div className="about-signature"><img src={assetUrl('/assets/logo_in_circle.svg')} alt="" width="64" height="64" /><span>Ellen Wang<br /><span className="muted">Product designer | Design engineer | Specialty in Design system | Engineer background</span></span></div></div><div className="about-copy"><p className="about-lead">I’m a product designer with a technical background, specialising in complex digital products.</p><p>I work across research, product strategy, interaction design and design systems to turn complex workflows into scalable experiences that users and engineering teams can understand.</p><p className="about-location"><MapPin size={20} /> Based on the Gold Coast, Australia.</p><div className="about-links" id="contact">{socials.map(({ label, url, Icon }) => <a key={label} href={url} target={label === 'Email' ? undefined : '_blank'} rel="noreferrer"><Icon size={20} aria-hidden="true" />{label}</a>)}</div></div></div><div className="principle-row"><span>People first.</span><span>Clarity always.</span><span>Built together.</span></div></div> : <div className="about-me-content"><div className="about-layout leisure-layout"><div className="leisure-content"><div className="about-title"><h2 className="about-lead">Love nature.<br />Love connection.</h2></div><div className="about-copy leisure-copy"><p>Outside of designing, I love travelling, taking photos and playing mahjong. <span className="leisure-sticker leisure-sticker-mahjong" aria-hidden="true"><img src={assetUrl('/assets/leisure/mahjong-emoji.svg')} alt="" width="20" height="20" /></span></p><p>I love all kinds of animals, especially cats. <span className="leisure-sticker leisure-sticker-cat" aria-hidden="true">🐱</span> I currently volunteer at <a href="https://friendsofthepound.com/" target="_blank" rel="noreferrer">Friends of the Pound</a>, caring for the little ones and helping them find their forever homes.</p><p>I also love meeting people and building connections whenever I can. Some of my former colleagues have become friends, and we catch up regularly over coffee. <span className="leisure-sticker leisure-sticker-coffee" aria-hidden="true"><img src={assetUrl('/assets/leisure/coffee-emoji.svg')} alt="" width="20" height="20" /></span></p></div></div><LeisureCollage /></div></div>}</div></div></section>
     </main>
-    <footer className="site-footer container"><span>© {new Date().getFullYear()} Ellen Wang</span><p>Made with care & a little curiosity.</p><div>{socials.map(({ label, url }) => <a key={label} href={url} target={label === 'Email' ? undefined : '_blank'} rel="noreferrer">{label}</a>)}</div></footer>
+    <footer className="site-footer container"><span>© {new Date().getFullYear()} Ellen Wang</span><p>Designed by me. Built with Codex and shipped on Vercel</p><div>{socials.map(({ label, url }) => <a key={label} href={url} target={label === 'Email' ? undefined : '_blank'} rel="noreferrer">{label}</a>)}</div></footer>
     </>}
   </>;
 }

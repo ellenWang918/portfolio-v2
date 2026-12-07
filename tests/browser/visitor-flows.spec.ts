@@ -15,11 +15,12 @@ test('every published case study supports fresh visits and reloads', async ({ pa
   for (const project of projects) {
     const response = await page.goto(`./work/${project.id}`);
     expect(response?.status()).toBe(200);
-    await expect(page.getByRole('heading', { level: 1, name: project.title, exact: true })).toBeVisible();
+    const heading = page.getByRole('heading', { level: 1, name: project.title, exact: true });
+    await expect(heading).toBeVisible();
     const hero = page.locator('.case-editorial');
     await expectCoverLoaded(hero);
     await page.reload();
-    await expect(page.getByRole('heading', { level: 1, name: project.title, exact: true })).toBeVisible();
+    await expect(heading).toBeVisible();
     await expectCoverLoaded(hero);
   }
   expect((await request.get('./work/customer-data-analysis-commercial')).status()).toBe(404);
@@ -29,7 +30,7 @@ test('Work, next project, Home and browser history remain connected', async ({ p
   await page.goto('./');
   await expect(page.locator('.work-grid .project-card')).toHaveCount(4);
   await expect(page.locator('a[href*="customer-data-analysis-commercial"]')).toHaveCount(0);
-  await page.locator('.work-grid .project-card').first().click();
+  await page.getByRole('link', { name: `Read ${projects[0].title}`, exact: true }).click();
   await expect(page.getByRole('heading', { level: 1, name: projects[0].title, exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Next case study' }).click();
   await expect(page.getByRole('heading', { level: 1, name: projects[1].title, exact: true })).toBeVisible();
@@ -38,7 +39,32 @@ test('Work, next project, Home and browser history remain connected', async ({ p
   await page.goForward();
   await expect(page.getByRole('heading', { level: 1, name: projects[1].title, exact: true })).toBeVisible();
   await page.locator('.case-back').click();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('ambiguity');
+  await expect(page.getByRole('heading', { level: 1, name: /I design products that/ })).toBeVisible();
+});
+
+test('Home headline rotates and respects reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.clock.install();
+  await page.goto('./');
+
+  const heading = page.getByRole('heading', { level: 1, name: /I design products that/ });
+  const firstPhrase = heading.getByText('untangle chaos', { exact: true });
+  const secondPhrase = heading.getByText('feel natural', { exact: true });
+  const thirdPhrase = heading.getByText('ship fast', { exact: true });
+  const fourthPhrase = heading.getByText('put people first', { exact: true });
+  await expect(page.locator('#home').getByRole('button', { name: /pause/i })).toHaveCount(0);
+  await expect(firstPhrase).toBeVisible();
+  await page.clock.runFor(3200);
+  await expect(secondPhrase).toBeVisible();
+  await page.clock.runFor(3200);
+  await expect(thirdPhrase).toBeVisible();
+  await page.clock.runFor(3200);
+  await expect(fourthPhrase).toBeVisible();
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.runFor(3200);
+  await expect(firstPhrase).toBeVisible();
+  await expect(fourthPhrase).toBeHidden();
 });
 
 test('About tabs support keyboard selection', async ({ page }) => {
@@ -85,54 +111,35 @@ test('PALMS cards and matching results share the frame and support keyboard navi
   await expect(result).toHaveText(projects[0].approachResults![0]);
 });
 
-test('contact copies the email address', async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
-      writeText: async (text: string) => { document.documentElement.dataset.copiedEmail = text; },
-    } });
-  });
+test('the contact anchor leads to the email link beside GitHub in About', async ({ page }) => {
   await page.goto('./#contact');
-  await page.getByRole('button', { name: 'Copy email address', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Email address copied' })).toBeVisible();
-  await expect(page.locator('html')).toHaveAttribute('data-copied-email', 'ellenwang918@gmail.com');
+  const links = page.getByRole('tabpanel').locator('#contact');
+  await expect(links.getByRole('link')).toHaveText(['LinkedIn', 'GitHub', 'Email']);
+  await expect(links.getByRole('link', { name: 'Email', exact: true })).toHaveAttribute('href', 'mailto:ellenwang918@gmail.com');
 });
 
-test('Contact keeps the navigation pill at the page end after pointer exit and reload', async ({ page, isMobile }) => {
+test('About keeps the navigation pill at the page end after pointer exit and reload', async ({ page, isMobile }) => {
   if (!isMobile) await page.setViewportSize({ width: 1300, height: 1300 });
   await page.goto('./');
   const navigation = page.getByRole('navigation', { name: 'Main navigation' });
-  const contact = navigation.getByRole('link', { name: 'Contact', exact: true });
-  await contact.click();
+  await expect(navigation.getByRole('link')).toHaveText(['Home', 'Work', 'About']);
+  const about = navigation.getByRole('link', { name: 'About', exact: true });
+  await about.click();
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
   await page.mouse.move(0, 0);
-  await expect(contact).toHaveAttribute('aria-current', 'location');
+  await expect(about).toHaveAttribute('aria-current', 'location');
   await expect.poll(() => navigation.evaluate(nav => {
     const pill = nav.querySelector('.nav-pill')!.getBoundingClientRect();
-    const item = nav.querySelector('a[href="#contact"]')!.getBoundingClientRect();
+    const item = nav.querySelector('a[href="#about"]')!.getBoundingClientRect();
     return Math.abs((pill.left + pill.width / 2) - (item.left + item.width / 2));
   })).toBeLessThan(2);
   await page.reload();
-  await expect(contact).toHaveAttribute('aria-current', 'location');
+  await expect(about).toHaveAttribute('aria-current', 'location');
   const work = navigation.getByRole('link', { name: 'Work', exact: true });
   await work.click();
   await page.mouse.move(0, 0);
   await expect(work).toHaveAttribute('aria-current', 'location');
-  await contact.click();
+  await about.click();
   await page.mouse.move(0, 0);
-  await expect(contact).toHaveAttribute('aria-current', 'location');
-});
-
-test('contact remains usable when clipboard access is denied', async ({ page }) => {
-  const errors: string[] = [];
-  page.on('pageerror', error => errors.push(error.message));
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
-      writeText: async () => { throw new DOMException('Clipboard denied', 'NotAllowedError'); },
-    } });
-  });
-  await page.goto('./#contact');
-  await page.getByRole('button', { name: 'Copy email address', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Copy email address', exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Let’s talk' })).toHaveAttribute('href', 'mailto:ellenwang918@gmail.com');
-  await expect(page.getByText('Copied', { exact: true })).toHaveCount(0);
-  expect(errors).toEqual([]);
+  await expect(about).toHaveAttribute('aria-current', 'location');
 });
