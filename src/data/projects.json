@@ -4,9 +4,9 @@
     "title": "appa",
     "folderTitle": "appa",
     "cardDescription": "I designed and built a smart calendar that helps people break down a goal and find time for the first step.",
-    "summary": "A calendar that helps me start again",
-    "openingNote": "I built appa for the days when I know what I want to do and still can’t get started. It drafts a plan I can edit, finds time for the first step and helps me pick up unfinished work when my plans change.",
-    "introNote": "I was the product manager, designer and developer. I used AI to work through the requirements, try out interactions and build the app. I didn’t open Figma once.",
+    "summary": "A calendar that helps me start again.",
+    "openingNote": "Even when I know what I want to do, working out where to start can stop me in my tracks. I built appa to draft a plan I can edit, find time for the first step and help me pick up where I left off when plans change. Appa connects to each person’s own ChatGPT account and saves their planner data on their device.",
+    "introNote": "I took appa from idea to Windows desktop app, handling product decisions, design and development myself. I worked through requirements with AI and designed directly in code so I could try each interaction in the working calendar as I built it.",
     "repositoryUrl": "https://github.com/ellenWang918/appa",
     "hero": {
       "src": "/assets/appa-case-study-cover.png",
@@ -34,11 +34,11 @@
     "story": [
       {
         "header": "The problem",
-        "content": "I had a long list of things I wanted to do. Some days, I’d spend most of the day scrolling through social media and come back to the same list. When I sat down to work, I still had to decide where to begin. Even if I started, my attention could drift.\n\nI found other people describing the same struggle and learned the term task initiation, which means getting started on something you intend to do. Difficulty starting tasks and staying focused can occur with ADHD (attention deficit hyperactivity disorder) and can have other causes. [Australian ADHD clinical guideline](https://adhdguideline.aadpa.com.au/wp-content/uploads/2024/06/Australian-Clinical-Practice-Guideline-For-ADHD-June-2024.pdf#page=18)\n\nBreaking a big task into smaller steps sounded useful. I often got stuck deciding what those steps should be. When I did write them down, I’d leave them on paper and never come back to them. [NHS adult ADHD information pack](https://cheshireandmerseyside.nhs.uk/media/cfsbzbdg/adult-adhd-information-pack-final.pdf#page=8)\n\nI was already using AI for everyday work. Could it help me sketch out the steps and put the first one on my calendar? I started with my own routine and used a structured product interview to work through what the app should do when I missed a task."
+        "content": "I had a long list of things I wanted to do. Some days, I’d spend most of the day scrolling through social media and come back to the same list. When I sat down to work, I still had to decide where to begin. Even if I started, my attention could drift.\n\nI found other people describing the same struggle and learned the term task initiation, which means getting started on something you intend to do. Difficulty starting tasks and staying focused can occur with ADHD (attention deficit hyperactivity disorder) and can have other causes.\n\nBreaking a big task into smaller steps sounded useful. I often got stuck deciding what those steps should be. When I did write them down, I’d leave them on paper and never come back to them.\n\nI was already using AI for everyday work. Could it help me sketch out the steps and put the first one on my calendar? I started with my own routine and used a structured product interview to work through what the app should do when I missed a task."
       },
       {
-        "header": "From requirements to a working calendar",
-        "content": "### Draft a plan from what the user knows\n\n“I want to launch my portfolio” is enough to start an editable plan. If the user shares what they’ve done or how much time they have, appa uses it. A deadline or how often they want to repeat an activity can also shape the plan. Appa asks a follow-up only when the answer would change the first step.\n\n### Give appa a voice\n\nI role-played conversations to find the voice of appa, a curious, patient, one-eyed cloud monster. In one scenario, appa helped a designer who had been putting off a client update by turning rough notes into a message. I wrote that behaviour into the prompt so appa could acknowledge why someone was stuck and help them do a small piece of the work.\n\n### Book time for one step\n\nMy first design scheduled every step before the user knew how the first one would go. I changed it to suggest time for a single action. The user can accept the time, move it or save the goal without booking anything. The other steps stay in the to-do list.\n\n### Keep the plan usable after a missed day\n\nIf an outline slips, the draft and review can move with it so they still happen in order. The recovery summary shows what moved and lets the user undo the change."
+        "header": "The thinking",
+        "content": "### Why I stopped scheduling the whole plan\n\nMy first design put every step on the calendar. Thinking through my own portfolio, I realised I was asking myself to decide when I’d be ready to review a draft before I’d even written the outline.\n\n**I kept the full plan but made scheduling optional.** Now appa suggests a time for the first step. I can accept it, move it or save the goal for later. The remaining steps stay in my to-do list.\n\nThat change gave me a question to use across the product. What does someone actually need to decide before they can start?\n\n### How much should appa ask up front?\n\n“I want to launch my portfolio” gives appa enough to draft a plan. Knowing whether I already have a draft could change where I start. Choosing a review date can wait.\n\nI turned that distinction into a rule for the AI. **Ask a follow-up only if the answer would change the first step.** People can share a deadline or their availability if they know it, edit the suggested steps or write their own plan.\n\nI also role-played conversations to work out what encouragement should sound like. In one scenario, a designer was putting off a client update. The most helpful thing appa could do was turn their rough notes into a message they could edit. I wrote that behaviour into the prompt so someone could leave the conversation with part of the work already done.\n\n### What should move when I miss a day?\n\nI compared two things I might miss in the same week. If I skip a workout, I need another chance to exercise. If I miss a portfolio outline, the time I’ve set aside to draft and review the piece may no longer make sense.\n\n**I decided that tasks could move together when their order mattered.** That could save someone from rearranging several days by hand, but it also meant appa could change plans they’d already made. I designed a before-and-after view so they could see exactly what moved and undo the changes in one go.\n\n### Giving appa a personality\n\nI designed appa as a curious, patient, one-eyed cloud monster. I wanted it to feel like someone you could come back to after putting something off for a week. What could it say that would actually help?\n\nI role-played both sides of a conversation with AI and revised appa’s responses. In one scenario, a designer had been avoiding a client update. A pep talk would still leave them staring at a blank message. So I had appa ask for their rough notes and turn them into a draft they could edit.\n\n**That became my rule for how appa should offer encouragement.** Acknowledge what feels difficult, then help with one small piece of the work. I wrote that guidance into appa’s prompt and replayed the scenario to see how it changed the conversation."
       },
       {
         "header": "What I built and what I’d test next",
@@ -56,7 +56,7 @@
     "title": "Modern8-bits",
     "folderTitle": "Modern8-bits",
     "cardDescription": "I built a design system that people and AI can use to create consistent interfaces from the same set of components.",
-    "summary": "A design system I can read and AI can build with",
+    "summary": "A design system I can read and AI can build with.",
     "openingNote": "I designed and built Modern8-bits so I could give a coding agent a clear design direction when starting a side project. I want junior designers to use it to build a first draft before asking for review.",
     "links": [
       {
@@ -184,7 +184,7 @@
       "alt": "Solver Action Management drawing"
     },
     "cardDescription": "I designed a Kanban board to help teams track who’s responsible for each action and what’s overdue.",
-    "summary": "Designing and validating a Kanban workflow for Rio Tinto’s continuous improvement platform.",
+    "summary": "I helped bring Rio Tinto’s Kaizen improvement process into Solver so teams could plan events, get approvals and track actions through to completion.",
     "hero": {
       "src": "/assets/solver-kanban-cover.png",
       "alt": "Solver's four-column Kanban board with a red-edged action card in the foreground"
@@ -211,7 +211,7 @@
     "story": [
       {
         "header": "Executive summary",
-        "content": "During interviews, I noticed that people running Kaizen improvement events already grouped actions by status in spreadsheets. I proposed a Kanban board in Solver so teams could see who owned each action and when it was due.\n\nI worked with a senior designer to bring event preparation, delivery and follow up into Solver. Engineering confirmed the board was feasible for the first release if we deferred drag and drop. We also deferred a second table view.\n\nAcross four usability sessions, users completed the board tasks without observed hesitation or errors."
+        "content": "Rio Tinto teams used spreadsheets, presentations and emails to run Kaizen improvement events. It was hard to find what other teams had learned or see who owned each action. Inconsistent documentation and approvals made it difficult to close out events. I worked with a senior designer to map how teams prepared for, ran and followed up on events, then bring those stages into one workflow in Solver.\n\nFor the first release, we prioritised a digital charter, supporting files and an action board, with approvals for the charter and final closure. In interviews, I saw that teams already grouped their actions by status in spreadsheets. I proposed a Kanban board that used the same pattern and made owners and due dates visible. We checked feasibility with engineering and deferred drag and drop and a second table view.\n\nAcross four usability sessions, users completed the board tasks without observed hesitation or errors. The senior designer later told me the Kaizen workflow had launched. My evaluation ended before launch."
       },
       {
         "header": "Background",
@@ -244,7 +244,7 @@
     "id": "rapid-discovery-ism",
     "title": "Heritage Schedule",
     "folderTitle": "Heritage Schedule",
-    "caseIntro": "I prototyped how heritage planners could schedule surveys and meetings with Traditional Owners, track progress and adjust plans when priorities changed.",
+    "caseIntro": "I led the design of a prototype to test whether heritage planners could schedule surveys and meetings with Traditional Owners, track progress and adjust plans in one place.",
     "folderArtwork": {
       "src": "/assets/rapid-discovery-drawing.svg",
       "alt": "Heritage Schedule drawing"
@@ -352,7 +352,7 @@
     "id": "business-process-improvement-plm",
     "title": "Paperless Maintainer",
     "folderTitle": "Paperless Maintainer",
-    "caseIntro": "Helping a maintenance product team define digital checklist requirements by mapping the inspection service",
+    "caseIntro": "I mapped how maintenance teams create checklists, carry out inspections and review findings, helping the product team define what a digital checklist needed to support.",
     "folderArtwork": {
       "src": "/assets/service-design-drawing.svg",
       "alt": "Paperless Maintainer drawing"

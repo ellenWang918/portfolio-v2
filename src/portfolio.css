@@ -976,16 +976,17 @@ h1, h2, h3 { font-family: var(--font-display); }
 .reading-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 50; pointer-events: none; }
 .reading-progress-track { height: 100%; background: var(--expertise-surface); }
 .reading-progress-fill { display: block; width: 100%; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
-.case-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 12px; margin-bottom: 0; border-bottom: 1px solid var(--border); }
-.case-toolbar .mono { font-size: 11px; color: var(--muted); }
-.case-toolbar .case-back { margin: 0; }
-.case-back { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; white-space: nowrap; }
-.case-back:focus-visible svg { transform: translateX(-8px); }
-@media (hover: hover) { .case-back:hover svg { transform: translateX(-8px); } }
+.case-toolbar { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.case-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+.case-breadcrumb li { display: flex; align-items: baseline; gap: 10px; }
+.case-breadcrumb svg { flex: none; align-self: center; color: var(--muted); opacity: .65; }
+.case-breadcrumb a:is(:hover, :focus-visible) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.case-breadcrumb a:focus-visible { outline-offset: 2px; }
+.case-breadcrumb [aria-current="page"] { color: var(--ink); font-weight: 600; }
+.case-breadcrumb-number { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
 .case-body { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 0; align-items: start; }
 .case-sidebar { align-self: stretch; border-right: 1px solid var(--border); padding: 12px 16px 28px 0; }
 .case-sidebar-content { position: sticky; top: 100px; }
-.case-project-list > p:first-child { padding-left: 12px; color: var(--muted); margin-bottom: 20px; }
 .case-project-list a { padding: 12px; background: transparent; display: flex; align-items: center; gap: 10px; text-align: left; width: 100%; font-size: 14px; margin-bottom: 4px; }
 .case-project-list a:hover { background: var(--hover); }
 .case-project-list a.selected { background: var(--action); color: var(--on-action); }
@@ -1026,6 +1027,16 @@ img.case-editorial { display: block; height: auto; }
 .story-heading > span { color: var(--accent); font-size: 11px; }
 .story-heading h2 { font-size: clamp(24px, 3.2vw, 36px); line-height: 1.15; font-weight: 500; letter-spacing: -.04em; }
 .story-subheading { margin-block: 16px; font-size: 20px; line-height: 28px; font-weight: 500; color: var(--ink); }
+.appa-personality { display: grid; grid-template-columns: minmax(0, 1fr) clamp(148px, 22%, 220px); align-items: start; gap: 24px; }
+.appa-personality .story-subheading { margin-top: 0; }
+.appa-personality-art { align-self: center; padding: 20px; }
+.appa-personality-art img { width: 100%; height: auto; }
+[data-theme='dark'] .appa-personality-art img { filter: drop-shadow(0 0 1px #f6f3fb); }
+@media (max-width: 671px) {
+  .appa-personality { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .appa-personality p:last-child { margin-bottom: 0; }
+  .appa-personality-art { justify-self: center; width: 148px; }
+}
 .story-section p, .story-section li { font-size: 16px; line-height: 27px; color: var(--muted); }
 .story-section p { margin-block: 16px; }
 .story-section strong { color: var(--ink); font-weight: 500; }
@@ -1183,8 +1194,7 @@ img.case-editorial { display: block; height: auto; }
   .site-footer div { gap: 16px; }
   .case-page { padding-bottom: 96px; }
   .case-back-top { right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
-  .case-toolbar { flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 0; }
-  .case-toolbar .mono { font-size: 9px; letter-spacing: 0; }
+  .case-toolbar { padding-bottom: 10px; }
   .case-sidebar { display: none; }
   .case-sidebar-content { position: static; }
   .case-project-list { display: none; }
@@ -1225,21 +1235,7 @@ img.case-editorial { display: block; height: auto; }
 .solver-background-grid > div > p:first-child { margin-top: 0; }
 .solver-background-grid > div > p:last-child { margin-bottom: 4px; }
 .solver-background-grid > img { width: 100%; height: auto; object-fit: contain; border-radius: 8px; }
-.solver-approach { display: grid; gap: 32px; }
-.approach-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
-.approach-layout > .solver-research-plan { display: block; margin-top: 0; }
 .solver-research-plan, .solver-solution-workflow { height: auto; object-fit: contain; }
-.approach-narrative > p:first-child { margin-top: 0; }
-.approach-narrative > p:last-child { margin-bottom: 0; }
-.story-section .approach-timeline { list-style: none; margin: 0; padding: 0; }
-@media (max-width: 1055px) { .solver-approach { gap: 24px; } .approach-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
-.story-section .approach-timeline > li { position: relative; margin: 0; padding: 0 0 24px 32px; }
-.approach-timeline > li::before { content: ''; position: absolute; top: 13.5px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); transform: translateY(-50%); }
-.approach-timeline > li::after { content: ''; position: absolute; top: 13.5px; bottom: -13.5px; left: 7.5px; width: 1px; background: var(--ink); }
-.story-section .approach-timeline > li:last-child { padding-bottom: 0; }
-.approach-timeline > li:last-child::after { display: none; }
-.story-section .approach-timeline > li > strong { display: block; font-weight: 600; }
-.story-section .approach-timeline p { margin: 0; }
 @media (max-width: 1055px) { .solver-background-grid { grid-template-columns: 1fr; gap: 5px; } }
 .palms-background-insight > img { width: 100%; height: auto; object-fit: contain; align-self: end; border-radius: 8px; }
 @media (max-width: 1055px) { .palms-background-insight { grid-template-columns: 1fr; } }

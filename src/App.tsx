@@ -2,7 +2,7 @@ import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from 'r
 import { createPortal } from 'react-dom';
 
 import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
-import { Paperclip, X, Sun, Moon, EnvelopeSimple, LinkedinLogo, GithubLogo, CaretLeft, CaretRight, CaretUp, ArrowRight, ArrowLeft, Pause, Play, ArrowCounterClockwise } from '@phosphor-icons/react';
+import { Paperclip, X, Sun, Moon, EnvelopeSimple, LinkedinLogo, GithubLogo, CaretLeft, CaretRight, CaretUp, ArrowRight, Pause, Play, ArrowCounterClockwise } from '@phosphor-icons/react';
 import projects from './data/projects.json';
 import { ProjectKeywords } from './ProjectKeywords';
 import { SiteNav } from './SiteNav';
@@ -544,15 +544,6 @@ function StoryVideo({ src, label }: { src: string; label: string }) {
     </div>
   </div>;
 }
-function SolverApproach({ content }: { content: string }) {
-  const blocks = content.split(/\n\s*\n/).filter(Boolean);
-  const steps = blocks.filter(block => block.startsWith('**'));
-  const introduction = blocks.filter(block => !block.startsWith('**')).join('\n\n');
-  return <div className="solver-approach"><ol className="approach-timeline" role="list">{steps.map((step, i) => {
-    const [title, ...description] = step.split('\n');
-    return <li key={i}><strong>{title.replace(/^\*\*|\*\*$/g, '')}</strong><p>{description.join(' ')}</p></li>;
-  })}</ol><div className="approach-layout"><div className="approach-narrative"><StoryContent content={introduction} /></div><img className="story-image solver-research-plan" src={assetUrl('/assets/solver-kaizen-research-plan.png')} alt="Kaizen concept research plan showing objectives, methodology, participants and questions across preparation, event and follow up phases, with sensitive details blurred." width={1727} height={911} loading="lazy" /></div></div>;
-}
 function StoryTable({ headers, rows, label }: { headers: string[]; rows: string[][]; label: string }) {
   const scrollable = headers.length > 2;
   const scrollRegion = scrollable ? { role: 'region', 'aria-label': `${label} table, scroll horizontally to view all columns`, tabIndex: 0 } : {};
@@ -577,6 +568,19 @@ function StoryContent({ content, showPalmsComparison = false }: { content: strin
     return <Fragment key={i}><p><InlineText text={block} /></p>{showPalmsComparison && block.startsWith('The initial interface prioritised speed to market.') && <img className="story-image" src={assetUrl('/assets/3-search.svg')} alt="Three different search patterns found across the product" loading="lazy" />}</Fragment>;
   });
 }
+function AppaThinking({ content }: { content: string }) {
+  const [decisions, personality] = content.split(/\n\n(?=### Giving appa a personality\n)/);
+  return <>
+    <StoryContent content={decisions} />
+    {personality && <div className="appa-personality">
+      <div><StoryContent content={personality} /></div>
+      <div className="appa-personality-art">
+        <img src={assetUrl('/assets/appa-thinking.svg')} alt="Appa’s one-eyed cloud character in its thinking pose" width={466} height={361} loading="lazy" />
+      </div>
+    </div>}
+  </>;
+}
+
 function CaseStudy({ id }: { id: ProjectId }) {
   const articleRef = useRef<HTMLElement>(null);
   const defineLayoutRef = usePersonaColumns(id === 'rapid-discovery-ism');
@@ -588,7 +592,19 @@ function CaseStudy({ id }: { id: ProjectId }) {
   return <main id="main" className="case-page">
     <ReadingProgress key={id} articleRef={articleRef} />
     <div className="case-container container">
-    <div className="case-toolbar"><span className="mono">ELLEN WANG / SELECTED WORK / 0{index + 1}</span><a className="text-button case-back" href={`${import.meta.env.BASE_URL}#home`}><ArrowLeft size={16} aria-hidden="true" /><span className="text-button-label">Back to Home</span></a></div>
+    <nav className="case-toolbar" aria-label="Breadcrumb">
+      <ol className="case-breadcrumb" role="list">
+        <li><a href={`${import.meta.env.BASE_URL}#home`}>Home</a></li>
+        <li>
+          <CaretRight size={12} aria-hidden="true" />
+          <a href={`${import.meta.env.BASE_URL}#work`}>Selected work</a>
+        </li>
+        <li aria-current="page">
+          <CaretRight size={12} aria-hidden="true" />
+          <span><span className="case-breadcrumb-number">{String(index + 1).padStart(2, '0')}</span> {projectNavTitle(project)}</span>
+        </li>
+      </ol>
+    </nav>
     <div className="case-body">
       <details className="case-project-picker" key={id}>
         <summary>Projects <span>{projectNavTitle(project)}</span></summary>
@@ -599,7 +615,6 @@ function CaseStudy({ id }: { id: ProjectId }) {
       <aside className="case-sidebar" aria-label="Case studies">
         <div className="case-sidebar-content">
           <div className="case-project-list">
-            <p className="mono">CASE STUDIES</p>
             {projects.map((p, i) => <a className={p.id === id ? 'selected' : ''} href={projectUrl(p.id)} aria-current={p.id === id ? 'page' : undefined} key={p.id}><span className="mono">0{i + 1}</span>{projectNavTitle(p)}</a>)}
           </div>
         </div>
@@ -645,8 +660,9 @@ function CaseStudy({ id }: { id: ProjectId }) {
       <div className="story-heading"><span className="mono">0{i + 1}</span><h2>{section.header}</h2></div>
       {id === 'design-system-palms' && section.header === 'Background' ? <><StoryContent content={section.content.split('\n\n').slice(0, 2).join('\n\n')} showPalmsComparison /><div className="palms-background-insight"><div><StoryContent content={section.content.split('\n\n').slice(2).join('\n\n')} /></div><img src={assetUrl('/assets/palms-team-feedback.png')} alt="Quotes from the team about finding designs, component flexibility and design consistency." loading="lazy" /></div></>
         : id === 'design-system-palms' && section.header === 'My approach' ? <ApproachCards content={section.content} results={project.approachResults ?? []} />
+        : id === 'appa' && section.header === 'The thinking' ? <AppaThinking content={section.content} />
         : id === 'feature-improvement-sps' && section.header === 'Background' ? <div className="solver-background-grid"><div><StoryContent content={section.content} /></div><img src={assetUrl('/assets/solver-kaizen-wireframe.png')} alt="Simplified Solver Kaizen wireframe showing search, filters and a list of improvements with status, lead, sponsor, site and creation date. Content is anonymised." width={1586} height={992} loading="lazy" /></div>
-        : id === 'feature-improvement-sps' && section.header === 'Approach' ? <SolverApproach content={section.content} />
+        : id === 'feature-improvement-sps' && section.header === 'Approach' ? <><StoryContent content={section.content} /><img className="story-image solver-research-plan" src={assetUrl('/assets/solver-kaizen-research-plan.png')} alt="Kaizen concept research plan showing objectives, methodology, participants and questions across preparation, event and follow up phases, with sensitive details blurred." width={1727} height={911} loading="lazy" /></>
         : id === 'feature-improvement-sps' && section.header === 'Solution' ? <><StoryContent content={section.content} /><img className="story-image solver-solution-workflow" src={assetUrl('/assets/solver-kaizen-solution-workflow.png')} alt="Five stages of the Kaizen workflow: prepare charter, sponsor approval, run event, follow up actions, and complete and share." width={2055} height={765} loading="lazy" /></>
         : id === 'feature-improvement-sps' && section.header === 'My contribution' ? <><StoryContent content={section.content} /><StoryVideo src="/assets/kaizen-task-click-demo-v1.mp4" label="Kaizen task interaction demo" /></>
         : id === 'rapid-discovery-ism' && section.header === 'Executive summary' ? <><StoryContent content={section.content} /><StoryVideo src="/assets/heritage-schedule-flow-v2.mp4" label="Heritage Schedule: log in, open Annual baseline and explore the Gantt chart and configuration" /></>

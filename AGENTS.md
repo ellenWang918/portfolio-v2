@@ -44,7 +44,7 @@ Use the project name as each homepage card heading, followed by one short first 
 
 Order published projects as 01 appa, 02 Modern8-bits, 03 PALMS Design System, 04 Solver, 05 Heritage Schedule and 06 Paperless Maintainer across homepage cards, case-study navigation and previous/next links. Keep each project's existing artwork colours, copy and routes, and keep the About Product tab's related project linked to Heritage Schedule.
 
-Use Paperless Maintainer as the case-study page heading and as the project name on the homepage Work card, desktop and compact project navigation, browser title and accessible artwork descriptions. Put “Helping a maintenance product team define digital checklist requirements by mapping the inspection service” in the case-summary paragraph directly beneath the page heading. Open the Summary section with the supplied introduction about scattered inspection findings. Keep the business-process-improvement-plm route, cover artwork and tags.
+Use Paperless Maintainer as the case-study page heading and as the project name on the homepage Work card, desktop and compact project navigation, browser title and accessible artwork descriptions. Put “I mapped how maintenance teams create checklists, carry out inspections and review findings, helping the product team define what a digital checklist needed to support.” in the case-summary paragraph directly beneath the page heading. Open the Summary section with the supplied introduction about scattered inspection findings. Keep the business-process-improvement-plm route, cover artwork and tags.
 
 In Paperless Maintainer's Solution section, show the supplied digital-checklist-original-blueprint-blurred-public.png beneath all section text at full article width. Preserve the original blurred image exactly, its 1530 by 1028 proportions and a full-size image link.
 
@@ -56,7 +56,7 @@ Use the approved sage blueprint artwork for the Paperless Maintainer case study 
 
 Use Heritage Schedule as the title of the former Rapid Discovery & Prototyping case study, including the page heading, homepage Work card, desktop and compact case-study navigation, and browser title. Keep the existing rapid-discovery-ism route.
 
-Use “I prototyped how heritage planners could schedule surveys and meetings with Traditional Owners, track progress and adjust plans when priorities changed.” directly beneath the Heritage Schedule case-study heading.
+Use “I led the design of a prototype to test whether heritage planners could schedule surveys and meetings with Traditional Owners, track progress and adjust plans in one place.” directly beneath the Heritage Schedule case-study heading.
 
 Use Workflow clarity, Rapid prototyping and Usability testing as the Rapid Discovery & Prototyping case-study tags, in that order.
 
@@ -115,8 +115,8 @@ Do not show a circular plus overlay on case-study cards, including on hover, key
 Use a soft cyan/lime glow in the full-width Work section background, matching the Home hero's colours and opacity, with the content kept inside its existing centred container. Preserve the original individual artwork colours on the Work cards. The glow belongs to the section background, not the cards.
 
 Place the tags/chips immediately before each case-study card heading, after the company and date metadata.
-Open each case study as a standalone page at /work/<project-id>, not a popup. Use normal links for cards, related projects, the project sidebar, and next-project navigation. Preserve all case-study content, provide Back to Home links, and support direct visits, refresh, and browser Back/Forward.
-Use the first full-page case-study layout, as confirmed by the user: "ELLEN WANG / SELECTED WORK / 01" breadcrumb on the left and "← Back to Home" on the right of the top toolbar. Leave no gap between the toolbar divider and the content section on desktop or mobile. Extend THE PROJECTS sidebar's right border to the bottom of the full case-study content, while keeping its inner project navigation sticky. Show the hero image before the tags and title on the right. Keep the Back link's centred-dot underline and 8px leftward arrow motion. Preserve independent copy removals, including the omitted sidebar tagline.
+Open each case study as a standalone page at /work/<project-id>, not a popup. Use normal links for cards, related projects, the project sidebar, and next-project navigation. Preserve all case-study content and support direct visits, refresh, and browser Back/Forward.
+Use a linked breadcrumb in the case-study toolbar, for example "Home › Selected work › 01 appa". Use small chevrons, muted parent links, a muted project number and a stronger current project name. Show blue underlining on hover and keyboard focus. Link Home and Selected work to their homepage sections and show the current project's number and name as plain text. Omit the separate Back to Home toolbar link. Leave no gap between the toolbar divider and the content section on desktop or mobile. Extend the case-study sidebar's right border to the bottom of the full case-study content, while keeping its inner project navigation sticky. Show the hero image before the tags and title on the right. Omit the sidebar tagline.
 Omit the case-study sidebar tagline, "Complex products. Clear experiences."
 Leave no horizontal grid gap between the case-study project sidebar and the article; the article starts immediately beside the sidebar divider on desktop and tablet.
 Keep the case-study toolbar's bottom padding compact: 12px on desktop and tablet, and 10px on mobile.
@@ -201,7 +201,7 @@ Omit the case-highlight outcome block from every case-study page. Preserve the o
 
 Use PALMS Design System for the case-study project navigation label (03 PALMS Design System), in both desktop sidebar and compact navigation.
 
-Use CASE STUDIES as the case-study sidebar heading instead of THE PROJECTS.
+Omit the visible heading above the case-study sidebar links. Keep the accessible label for the sidebar.
 
 Use Design Governance instead of Governance in the PALMS case-study tags.
 
@@ -252,7 +252,7 @@ Use #f0f3f5 for PALMS approach description cards in the light theme; preserve th
 
 Use a compact stack for PALMS My approach, with the other description cards sitting just behind the current card and only their edges visible. Preserve seven steps, arrow and swipe navigation, keyboard navigation, grey cards and 24px Space Grotesk numbers. Update the result beside the card as the selected step changes.
 
-Start Feature Improvement & MVP Validation with Executive summary, using the approved three-paragraph summary covering the fragmented Kaizen process, the Kanban MVP contribution, and usability findings with the post-launch evidence limitation. Keep Background immediately after Executive summary, using the approved three-paragraph narrative covering Solver within Rio Tinto’s Safe Production System, the fragmented Kaizen workflow, and introducing Kaizen into Solver with accountability and flexibility.
+Introduce Solver beneath the case-study heading as a connected Kaizen workflow for planning events, getting approvals and tracking actions through to completion. Start the article with a three-paragraph Executive summary covering the fragmented process and workflow mapping, the first release scope and Ellen’s Kanban contribution, and the four usability sessions and reported launch. State that Ellen’s evaluation ended before launch. Keep Background immediately after Executive summary, using the approved three-paragraph narrative covering Solver within Rio Tinto’s Safe Production System, the fragmented Kaizen workflow, and introducing Kaizen into Solver with accountability and flexibility.
 
 Use the supplied Solver Kaizen list wireframe (public/assets/solver-kaizen-wireframe.png) below all Feature Improvement Background text at every screen size, spanning the article width. Preserve the full image and its intrinsic aspect ratio.
 
@@ -319,11 +319,17 @@ Show only one hero cursor comment at a time, including the User comment. Keep th
 Use 14px IBM Plex Sans with a 1.2 line height for the bottom navigation labels.
 At 375px and below, use 13px for the bottom navigation labels so How I work fits.
 
-Publish appa first at /work/appa. Use “appa” as its title and “A calendar that helps me start again” as its description on the homepage card and case study. Identify it as an independent project from Sep 2026 to present, with a Windows desktop preview and a link to its GitHub repository. Preserve the approved case-study copy and source links.
+Publish appa first at /work/appa. Use “appa” as its title and “A calendar that helps me start again” as its description on the homepage card and case study. Identify it as an independent project from Sep 2026 to present, with a Windows desktop preview and a link to its GitHub repository. Preserve the approved case-study copy. Omit the Australian ADHD clinical guideline and NHS adult ADHD information pack links from The problem.
 
 Use the supplied appa cloud and desk calendar artwork at public/assets/appa-case-study-cover.png for the homepage card and case study cover. Show the full image at its original proportions.
 
-Let case-summary paragraphs use the full width of the case-study article.
+In the appa case-study introduction, mention that users can generate plans with their own ChatGPT account and that appa stores planner data on their device.
+
+Title appa’s second numbered section “The thinking”. Use “Why I stopped scheduling the whole plan”, “How much should appa ask up front?”, “What should move when I miss a day?” and “Giving appa a personality” as subheadings, in that order. Preserve the supplied decision narratives and bold emphasis.
+
+Centre the original appa-bot Thinking expression vertically beside “Giving appa a personality” on wider screens and horizontally beneath its copy on mobile. Place the character directly on the page background. Keep its original timing and use a static thinking pose for reduced motion.
+
+Let case-summary paragraphs use the full width of the case-study article. End each case-summary paragraph with a full stop.
 
 Align the case-study body with the cover and summary by using the full article width for case-copy.
 
