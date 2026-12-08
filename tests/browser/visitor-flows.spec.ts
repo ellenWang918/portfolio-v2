@@ -39,7 +39,9 @@ test('Work, next project, Home and browser history remain connected', async ({ p
   await expect(page.getByRole('heading', { level: 1, name: projects[0].title, exact: true })).toBeVisible();
   await page.goForward();
   await expect(page.getByRole('heading', { level: 1, name: projects[1].title, exact: true })).toBeVisible();
-  await page.locator('.case-back').click();
+  const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
+  await breadcrumb.getByRole('link', { name: 'Home', exact: true }).click();
+  await expect(page).toHaveURL(/#home$/);
   await expect(page.getByRole('heading', { level: 1, name: /I design products that/ })).toBeVisible();
 });
 
