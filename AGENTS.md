@@ -32,6 +32,8 @@ Keep 24px between each case-study title and its first summary paragraph.
 
 Use modern8-bits-case-study-cover.png for the Modern8-bits homepage card and case-study header.
 
+Place a Dice UI Nova style horizontal comparison slider for the two supplied Stillframe screenshots beneath the body of “What I verified” in Modern8-bits. Frame it in a responsive silver iMac mockup with a dark bezel, chin and stand. Use a black divider. Start at the midpoint, align the images at the top and support pointer, touch and keyboard input.
+
 Show modern8-bits-launch.mp4 in the Home hero's inner artwork track and below the Modern8-bits case-study summary. Autoplay it muted on a loop without a toolbar, with a static Home preview in reduced motion.
 
 Omit the metadata section from the appa and Modern8-bits case-study headers.

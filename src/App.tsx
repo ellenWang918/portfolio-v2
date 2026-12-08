@@ -8,6 +8,7 @@ import { ProjectKeywords } from './ProjectKeywords';
 import { SiteNav } from './SiteNav';
 import { HeroCollaborators } from './HeroCollaborators';
 import { ReadingProgress } from './ReadingProgress';
+import { StillframeComparison } from './StillframeComparison';
 import { usePersonaColumns } from './usePersonaColumns';
 import { useHangingLine } from './useHangingLine';
 
@@ -670,6 +671,7 @@ function CaseStudy({ id }: { id: ProjectId }) {
         : id === 'rapid-discovery-ism' && section.header === 'Define' ? <div className="ism-define-layout" ref={defineLayoutRef}><div className="ism-define-copy"><StoryContent content={section.content} /></div><figure className="ism-persona-figure"><a href={assetUrl('/assets/planner_persona.png')} target="_blank" rel="noreferrer" aria-label="View full-size Heritage Planner persona"><img className="story-image ism-persona-image" src={assetUrl('/assets/planner_persona.png')} alt="Illustrative Heritage Planner persona wearing a safety helmet. Goals focus on keeping activities on track, coordinating changes and identifying at-risk work. Needs include current work requests, reliable schedules and clear handovers; pains include slow macros, manual rescheduling and fragmented data." width={752} height={1084} loading="lazy" /></a><figcaption>Heritage Planner persona</figcaption></figure></div>
         : id === 'rapid-discovery-ism' && section.header === 'Design' ? <><StoryContent content={section.content} /><a className="ism-prototype-link" href={assetUrl('/assets/configuration-update-prototype-flow-v5-horizontal.png')} target="_blank" rel="noreferrer" aria-label="View full-size configuration update prototype flow"><img className="story-image ism-prototype-flow" src={assetUrl('/assets/configuration-update-prototype-flow-v5-horizontal.png')} alt="Configuration update prototype flow: find the configuration, edit configuration, review changes and configuration updated, with supporting paths for invalid or missing fields and cancelling unsaved changes. Illustrative interaction with fictional content." width={2172} height={724} loading="lazy" /></a></>
         : <StoryContent content={section.content} />}
+      {id === 'modern8-bits' && section.header === 'What I verified' && <StillframeComparison />}
       {section.table && <><StoryTable headers={section.table.headers} rows={section.table.rows} label={section.header} />{section.afterTable && <StoryContent content={section.afterTable} />}</>}
       {isPaperlessMaintainer && section.header === 'Solution' && <a className="story-image-link" href={blueprintUrl} target="_blank" rel="noreferrer" aria-label="View full-size Digital Checklist service blueprint">
         <img className="story-image" src={blueprintUrl} alt="Digital Checklist service blueprint mapping inspection activities, customer journeys, people, systems and supporting processes. Details are blurred for public viewing." width={1530} height={1028} loading="lazy" />
