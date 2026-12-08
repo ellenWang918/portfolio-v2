@@ -495,13 +495,10 @@ h1, h2, h3 { font-family: var(--font-display); }
 }
 .project-keywords li { max-width: 100%; }
 .project-keywords[data-gravity] li {
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: max-content;
-  max-width: calc(100% - 20px);
   pointer-events: none;
 }
 .project-keywords[data-gravity] .project-keyword-input {
+  position: absolute;
   inset: 0;
   width: 100%;
   max-width: none;

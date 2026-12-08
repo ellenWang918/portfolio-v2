@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Matter from 'matter-js';
 
-const desktopMotion = '(min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
+const gravityMotion = '(min-width: 672px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
 
 export function ProjectKeywords({ tags }: { tags: string[] }) {
   const panel = useRef<HTMLUListElement>(null);
@@ -12,7 +12,7 @@ export function ProjectKeywords({ tags }: { tags: string[] }) {
     const element = panel.current;
     if (!element) return;
 
-    const preference = window.matchMedia(desktopMotion);
+    const preference = window.matchMedia(gravityMotion);
     let visible = false;
     let dispose = () => {};
 
@@ -23,24 +23,29 @@ export function ProjectKeywords({ tags }: { tags: string[] }) {
 
       const width = element.clientWidth;
       const height = element.clientHeight;
-      const leadStart = 26 + (tags.length - 1) * 52;
-      if (width === 0 || height < leadStart + 32) return;
+      if (!width || !height) return;
 
       element.dataset.gravity = 'true';
       const engine = Matter.Engine.create({ enableSleeping: true });
       const runner = Matter.Runner.create();
-      const pills = Array.from(element.querySelectorAll('li'), (pill, index) => {
+      const labels = Array.from(element.querySelectorAll('li'));
+      const lastLabel = labels.at(-1);
+      const lift = Math.min(88, Math.max(0, (labels[0]?.offsetTop ?? 0) - 8));
+      let nextBottom = (lastLabel ? lastLabel.offsetTop + lastLabel.offsetHeight : height) - lift;
+      const pills = labels.map((pill, index) => {
         const pillWidth = pill.offsetWidth;
         const pillHeight = pill.offsetHeight;
-        const shift = Math.max(0, Math.min(12, (width - pillWidth) / 2 - 4));
+        const startY = nextBottom - pillHeight / 2;
+        nextBottom -= pillHeight + 8;
+        const shift = Math.min(12, Math.max(0, (width - pillWidth) / 2 - 4));
         const body = Matter.Bodies.rectangle(
-          width / 2 + shift * (index - 1),
-          leadStart - index * 52,
+          width / 2 + shift * (index % 3 - 1),
+          startY,
           pillWidth,
           pillHeight,
           { friction: 0.45, restitution: 0.28, angle: (index - 1) * 0.06 },
         );
-        return { pill, body, pillWidth, pillHeight };
+        return { pill, body, startLeft: pill.offsetLeft + pillWidth / 2, startTop: pill.offsetTop + pillHeight / 2 };
       });
       const wall = { isStatic: true, friction: 1 };
       const walls = [
@@ -65,9 +70,9 @@ export function ProjectKeywords({ tags }: { tags: string[] }) {
       Matter.Composite.add(engine.world, [...bodies, ...walls, drag]);
 
       function updateElements() {
-        for (const { pill, body, pillWidth, pillHeight } of pills) {
+        for (const { pill, body, startLeft, startTop } of pills) {
           const { x, y } = body.position;
-          pill.style.transform = `translate(${x - pillWidth / 2}px, ${y - pillHeight / 2}px) rotate(${body.angle}rad)`;
+          pill.style.transform = `translate(${x - startLeft}px, ${y - startTop}px) rotate(${body.angle}rad)`;
         }
         surface.style.cursor = drag.body ? 'grabbing' : Matter.Query.point(bodies, mouse.position).length ? 'grab' : 'default';
       }

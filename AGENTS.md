@@ -376,3 +376,5 @@ Use normal body typography for the opening professional sentence on About.
 Keep the About footer compact, use appa's existing Curious loop beside Thanks for visiting, render the elastic line black in light mode and light in dark mode, and right-align the social links.
 
 Use clamp(21px, 3vw, 47px) for the top margin of the Home footer wordmark.
+
+Enable Selected work pill gravity at tablet and desktop layout widths with a fine pointer and motion enabled. Keep the pills in normal layout flow so shorter tablet cards can still run gravity.
