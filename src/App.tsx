@@ -750,7 +750,6 @@ function AboutFooter() {
 
 export function App() {
   const [activeSection, setActiveSection] = useState('home');
-  const [footerInView, setFooterInView] = useState(false);
   const [theme, setTheme] = useState<Theme>(() => { try { return localStorage.getItem('ellen-theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; } });
   const aboutUrl = `${import.meta.env.BASE_URL}about/`;
   const isAboutPage = window.location.pathname.replace(/\/$/, '') === aboutUrl.slice(0, -1);
@@ -793,8 +792,6 @@ export function App() {
         && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       if (atPageEnd) current = sections.at(-1)?.id ?? current;
       setActiveSection(current);
-      const lastSection = sections.at(-1);
-      setFooterInView(Boolean(lastSection && lastSection.getBoundingClientRect().bottom < window.innerHeight));
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(updateActiveSection); };
     updateActiveSection();
@@ -820,7 +817,7 @@ export function App() {
       </div>
     </header>
     {projectId ? <CaseStudy id={projectId} /> : <>
-    <SiteNav activeSection={isAboutPage ? 'about' : activeSection} isAboutPage={isAboutPage} hidden={footerInView} />
+    <SiteNav activeSection={isAboutPage ? 'about' : activeSection} isAboutPage={isAboutPage} />
     <main id="main" className={isAboutPage ? 'about-grid-page' : 'home-reveal-content'} aria-label={isAboutPage ? 'About Ellen' : undefined}>
       {!isAboutPage ? <>
       <HomeHero />
@@ -836,11 +833,6 @@ export function App() {
     {isAboutPage ? <AboutFooter /> : <footer className="home-reveal-footer">
       <div className="container">
         <div className="footer-link-columns">
-          <nav aria-label="Footer navigation">
-            <a href="#home">Home</a>
-            <a href="#work">Work</a>
-            <a href={aboutUrl}>About</a>
-          </nav>
           <div className="footer-social-links">{socials.map(({ label, url }) =>
             <a key={label} href={url} target={label === 'Email' ? undefined : '_blank'} rel="noreferrer">{label}</a>
           )}</div>

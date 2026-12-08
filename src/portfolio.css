@@ -949,7 +949,6 @@ h1, h2, h3 { font-family: var(--font-display); }
   padding-top: clamp(30px, 7vw, 96px);
 }
 .home-reveal-footer:has(:focus-visible) { position: relative; }
-.site-nav[hidden] { visibility: hidden; }
 @media (min-width: 1056px) {
   .home-reveal-footer { padding-top: clamp(32px, 3.8vw, 56px); }
 }
@@ -968,7 +967,7 @@ h1, h2, h3 { font-family: var(--font-display); }
 .footer-wordmark {
   overflow: hidden;
   height: .68em;
-  margin-top: clamp(42px, 6vw, 94px);
+  margin-top: clamp(21px, 3vw, 47px);
   padding-inline-start: .035em;
   font: 400 clamp(114px, 26vw, 400px)/.9 Georgia, serif;
   letter-spacing: -.07em;

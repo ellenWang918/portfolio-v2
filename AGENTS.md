@@ -361,9 +361,9 @@ Give How I work cards a soft blue outer glow on hover and keyboard focus.
 
 Use a static blue spotlight and faint drafting lines behind the How I work cube, fading toward the cards so their hover glow stays distinct.
 
-Use the Fancy Components sticky footer reveal on Home. Let the dark How I work section reveal a light footer with primary blue type. Put two right-aligned link columns in the upper right and crop the oversized serif Ellen wordmark at the bottom edge, following the supplied footer reference. Preserve the footer contact links, and use normal scrolling with reduced motion.
+Use the Fancy Components sticky footer reveal on Home. Let the dark How I work section reveal a light footer with primary blue type. Put the social links in one right-aligned column in the upper right and crop the oversized serif Ellen wordmark at the bottom edge, following the supplied footer reference. Preserve the footer contact links, and use normal scrolling with reduced motion.
 
-On desktop, use 32px to 56px top padding on the Home reveal footer. Hide the floating navigation while any of the Home footer is visible and restore it when scrolling back above the footer.
+On desktop, use 32px to 56px top padding on the Home reveal footer. Keep the floating navigation visible over the Home footer. Omit the duplicate Home, Work and About footer links.
 
 Use the solid sage paperless-maintainer-sage-cover.png artwork for Paperless Maintainer in both the Home hero and Selected work.
 
@@ -374,3 +374,5 @@ On /about/, start with the seven-photo hanging gallery, followed by the approved
 Use normal body typography for the opening professional sentence on About.
 
 Keep the About footer compact, use appa's existing Curious loop beside Thanks for visiting, render the elastic line black in light mode and light in dark mode, and right-align the social links.
+
+Use clamp(21px, 3vw, 47px) for the top margin of the Home footer wordmark.
