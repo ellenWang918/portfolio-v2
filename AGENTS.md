@@ -40,7 +40,7 @@ Show appa-start-with-one-small-step.mp4 in a responsive iPad mockup after the ap
 
 Use the approved Riotters-inspired covers for PALMS Design System and Solver in Selected work and their case-study headers. Use palms-button-states-cover.png and solver-kanban-cover.png, respectively. Show the full widescreen artwork at rest with square corners and no title overlays. Preserve the existing case-study story images.
 
-Use each project's summary as the paragraph beneath its heading on the homepage Selected work card.
+Use the project name as each homepage card heading, followed by one short first person sentence describing what Ellen designed, built or researched, who it was for and what it helps them do. Keep card descriptions separate from case study introductions. Describe Modern8-bits as a design system for both people and AI.
 
 Order published projects as 01 appa, 02 Modern8-bits, 03 PALMS Design System, 04 Solver, 05 Heritage Schedule and 06 Paperless Maintainer across homepage cards, case-study navigation and previous/next links. Keep each project's existing artwork colours, copy and routes, and keep the About Product tab's related project linked to Heritage Schedule.
 

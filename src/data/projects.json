@@ -3,6 +3,7 @@
     "id": "appa",
     "title": "appa",
     "folderTitle": "appa",
+    "cardDescription": "I designed and built a smart calendar that helps people break down a goal and find time for the first step.",
     "summary": "A calendar that helps me start again",
     "openingNote": "I built appa for the days when I know what I want to do and still can’t get started. It drafts a plan I can edit, finds time for the first step and helps me pick up unfinished work when my plans change.",
     "introNote": "I was the product manager, designer and developer. I used AI to work through the requirements, try out interactions and build the app. I didn’t open Figma once.",
@@ -54,6 +55,7 @@
     "id": "modern8-bits",
     "title": "Modern8-bits",
     "folderTitle": "Modern8-bits",
+    "cardDescription": "I built a design system that people and AI can use to create consistent interfaces from the same set of components.",
     "summary": "A design system I can read and AI can build with",
     "openingNote": "I designed and built Modern8-bits so I could give a coding agent a clear design direction when starting a side project. I want junior designers to use it to build a first draft before asking for review.",
     "links": [
@@ -115,6 +117,7 @@
       "src": "/assets/design-system-drawing.svg",
       "alt": "Design System drawing"
     },
+    "cardDescription": "I rebuilt the component library and introduced design reviews to help designers and engineers keep the travel platform consistent.",
     "summary": "Auditing and maintaining the design system and workflow for an enterprise travel platform to reduce misalignment and establish design governance.",
     "hero": {
       "src": "/assets/palms-button-states-cover.png",
@@ -180,6 +183,7 @@
       "src": "/assets/feature-improvement-drawing.svg",
       "alt": "Solver Action Management drawing"
     },
+    "cardDescription": "I designed a Kanban board to help teams track who’s responsible for each action and what’s overdue.",
     "summary": "Designing and validating a Kanban workflow for Rio Tinto’s continuous improvement platform.",
     "hero": {
       "src": "/assets/solver-kanban-cover.png",
@@ -245,6 +249,7 @@
       "src": "/assets/rapid-discovery-drawing.svg",
       "alt": "Heritage Schedule drawing"
     },
+    "cardDescription": "I prototyped a shared timeline to help heritage planners coordinate surveys and meetings with Traditional Owners as schedules change.",
     "summary": "I prototyped how heritage planners could schedule surveys and meetings with Traditional Owners, then adjust plans when priorities changed.",
     "hero": {
       "src": "/assets/heritage-schedule-blue-cover.png",
@@ -352,6 +357,7 @@
       "src": "/assets/service-design-drawing.svg",
       "alt": "Paperless Maintainer drawing"
     },
+    "cardDescription": "I mapped how maintenance teams inspect equipment so the product team could see what crews needed from a digital checklist.",
     "summary": "A mobile maintenance product that digitises field workflows and connects with enterprise systems.",
     "hero": {
       "src": "/assets/paperless-maintainer-sage-cover.png",

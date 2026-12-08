@@ -268,7 +268,7 @@ function ProjectCard({ index }: ProjectCardProps) {
     <div className="project-description">
       <div className="project-meta">{company?.toUpperCase() ?? 'Independent project'}</div>
       <h3>{project.title}</h3>
-      <p>{project.summary}</p>
+      <p>{project.cardDescription}</p>
       {year && <div className="project-meta">{year}</div>}
       <a className="read-case" href={projectUrl(project.id)} aria-label={`Read ${project.title}`}>
         <span className="text-button-label">Read the case study</span><ArrowRight size={16} aria-hidden="true" />
