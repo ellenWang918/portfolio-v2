@@ -32,7 +32,7 @@ Keep 24px between each case-study title and its first summary paragraph.
 
 Use modern8-bits-case-study-cover.png for the Modern8-bits homepage card and case-study header.
 
-Place a Dice UI Nova style horizontal comparison slider for the two supplied Stillframe screenshots beneath the body of “What I verified” in Modern8-bits. Frame it in a responsive silver iMac mockup with a dark bezel, chin and stand. Use a black divider. Start at the midpoint, align the images at the top and support pointer, touch and keyboard input.
+Place a Dice UI Nova style horizontal comparison slider for the two supplied Stillframe screenshots immediately before “Could I use the system outside Storybook?” within “What I verified” in Modern8-bits. Frame it in a responsive silver iMac mockup with a dark bezel, chin and stand. Use a black divider. Start at the midpoint, align the images at the top and support pointer, touch and keyboard input.
 
 Show modern8-bits-launch.mp4 in the Home hero's inner artwork track and below the Modern8-bits case-study summary. Autoplay it muted on a loop without a toolbar, with a static Home preview in reduced motion.
 
@@ -386,3 +386,7 @@ Keep the About footer compact, use appa's existing Curious loop beside Thanks fo
 Use clamp(21px, 3vw, 47px) for the top margin of the Home footer wordmark.
 
 Enable Selected work pill gravity at tablet and desktop layout widths with a fine pointer and motion enabled. Keep the pills in normal layout flow so shorter tablet cards can still run gravity.
+
+Keep the Modern8-bits story in this order: Why I built it, How it works, What I verified, What I learned. Preserve the Storybook guide questions and the Stillframe comparison directly after the photo album example.
+
+Use “React component” as the second Modern8-bits case study tag.
